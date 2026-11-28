@@ -30,6 +30,7 @@ import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
 import { siteConfig, isConfigured } from "./data/siteConfig.js";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 function InteractionLayer() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -476,6 +477,7 @@ export default function App() {
           onClose={() => setTerminalOpen(false)}
         />
       </BrowserRouter>
+      <SpeedInsights />
     </MotionConfig>
   );
 }
