@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace YOUR_DOMAIN with your real deployed domain before publishing. -->
-  <url><loc>https://YOUR_DOMAIN/</loc></url>
-  <url><loc>https://YOUR_DOMAIN/projects/unity-rpg</loc></url>
-  <url><loc>https://YOUR_DOMAIN/projects/unreal-action-rpg</loc></url>
-  <url><loc>https://YOUR_DOMAIN/projects/math-maze</loc></url>
+
+  <url>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/</loc>
+  </url>
+
+  <url>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/unity-rpg</loc>
+  </url>
+
+  <url>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/unreal-action-rpg</loc>
+  </url>
+
+  <url>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/math-maze</loc>
+  </url>
+
 </urlset>

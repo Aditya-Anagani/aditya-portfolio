@@ -3,14 +3,14 @@
 export const siteConfig = {
   name: "Aditya",
   role: "Game Developer & Creative Technologist",
-  email: "YOUR_EMAIL@example.com",
-  githubUrl: "https://github.com/YOUR_USERNAME",
-  linkedinUrl: "https://www.linkedin.com/in/YOUR_PROFILE/",
+  email: "adityaanagani14@gmail.com",
+  githubUrl: "https://github.com/Aditya-Anagani",
+  linkedinUrl: "https://www.linkedin.com/in/aditya-anagani-3b329a336/",
   resumePath: "/resume.pdf",
-  resumeAvailable: false, // Set to true after placing public/resume.pdf in the project.
+  resumeAvailable: true, // Set to true after placing public/resume.pdf in the project.
   description:
     "Game development student exploring gameplay programming, interactive experiences and creative technology.",
-  siteUrl: "https://YOUR_DOMAIN",
+  siteUrl: "https://aditya-portfolio-xi-nine.vercel.app",
 };
 
 export function isConfigured(value) {

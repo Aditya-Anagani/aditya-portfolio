@@ -8,6 +8,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 
+import {
+  siteConfig,
+} from "../data/siteConfig.js";
+
 import { Link } from "react-router-dom";
 
 import {
@@ -158,16 +162,17 @@ export default function HeroExperience() {
             Explore my work
             <ArrowUpRight size={17} />
           </Link>
-
-          <a
-            href="/resume.pdf"
-            download="Aditya-Resume.pdf"
-            className="secondary-button"
-            aria-label="Download Aditya's resume as a PDF"
-          >
-            <Download size={16} />
-            Download resume
-          </a>
+          {siteConfig.resumeAvailable && (
+            <a
+              href="/resume.pdf"
+              download="Aditya-Resume.pdf"
+              className="secondary-button"
+              aria-label="Download Aditya's resume as a PDF"
+            >
+              <Download size={16} />
+              Download resume
+            </a>
+          )}
 
           <Link to="/#contact" className="secondary-button">
             Let's connect

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace YOUR_DOMAIN after choosing your production domain.
-Sitemap: https://YOUR_DOMAIN/sitemap.xml
+Sitemap: https://aditya-portfolio-xi-nine.vercel.app/sitemap.xml
