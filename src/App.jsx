@@ -8,8 +8,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Download,
-  ExternalLink,
 } from "lucide-react";
 import {
   BrowserRouter,
@@ -26,7 +24,6 @@ import SkillsShowcase from "./components/SkillsShowcase.jsx";
 import AboutSection from "./components/AboutSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
-import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
 import { siteConfig, isConfigured } from "./data/siteConfig.js";
@@ -165,7 +162,7 @@ function ProjectCard({ project }) {
             ))}
           </div>
           <div className="card-discover">
-            EXPLORE PROJECT
+            VIEW LEARNING NOTES
             <ArrowRight size={14} aria-hidden="true" />
           </div>
         </div>
@@ -190,14 +187,15 @@ function Projects() {
     <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">A SELECTION OF MY WORK</p>
+          <p className="eyebrow">GUIDED UNREAL ENGINE PROTOTYPES</p>
           <h2 id="work-title">
-            Things I've been <span>building.</span>
+            Learning through <span>practice.</span>
           </h2>
         </div>
         <p className="section-note">
-          Games, experiments and technical explorations. Each project has a
-          story behind it.
+          Four small Unreal Engine prototypes completed by following
+          educational video courses. These are guided learning exercises,
+          not independently designed games.
         </p>
       </div>
 
@@ -246,8 +244,8 @@ function HomePage({ onOpenTerminal }) {
     >
       <a href="#main-content" className="skip-link">Skip to content</a>
       <PageMeta
-        title="Aditya | Game Developer & Creative Technologist"
-        description="Explore Aditya's portfolio of game development, Unity, Unreal Engine, C++ programming, gameplay systems and creative projects."
+        title="Aditya | Game Development Student — Unreal Engine"
+        description="Aditya is a game development student focused on Unreal Engine, C++ foundations and guided Unreal prototypes, with Unity college coursework."
         path="/"
         structuredData={personSchema}
       />
@@ -367,8 +365,8 @@ function ProjectDetails({ onOpenTerminal }) {
             <strong>{project.status || "In progress"}</strong>
           </div>
           <div>
-            <span>DISTRIBUTION</span>
-            <strong>{project.build?.host || "Not published yet"}</strong>
+            <span>LEARNING CONTEXT</span>
+            <strong>{project.context || "Guided video course"}</strong>
           </div>
         </div>
 
@@ -390,7 +388,6 @@ function ProjectDetails({ onOpenTerminal }) {
         </section>
 
         <ProjectGallery project={project} />
-        <ProjectDownloads project={project} />
       </main>
 
       <Footer />
