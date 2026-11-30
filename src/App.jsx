@@ -8,6 +8,8 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Menu,
+  X,
 } from "lucide-react";
 import {
   BrowserRouter,
@@ -82,33 +84,55 @@ function InteractionLayer() {
 }
 
 function Navbar({ onOpenTerminal }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <nav className="navbar" aria-label="Main navigation">
-      <Link className="logo" to="/" aria-label={`${siteConfig.name} home`}>
+      <Link className="logo" to="/" aria-label={`${siteConfig.name} home`} onClick={closeMenu}>
         ADITYA<span>.</span>
       </Link>
 
-      <div className="nav-links">
-        <Link to="/#work">Work</Link>
-        <Link to="/#skills">Skills</Link>
-        <Link to="/#about">About</Link>
-        <Link to="/#contact">Contact</Link>
+      <div
+        className={menuOpen ? "nav-links is-open" : "nav-links"}
+        id="primary-navigation"
+      >
+        <Link to="/#work" onClick={closeMenu}>Work</Link>
+        <Link to="/#skills" onClick={closeMenu}>Skills</Link>
+        <Link to="/#about" onClick={closeMenu}>About</Link>
+        <Link to="/#contact" onClick={closeMenu}>Contact</Link>
+      </div>
+
+      <div className="nav-actions">
+        <button
+          className="terminal-trigger"
+          type="button"
+          onClick={() => {
+            closeMenu();
+            onOpenTerminal();
+          }}
+          aria-label="Open developer terminal"
+        >
+          <span className="terminal-trigger-icon" aria-hidden="true">$_</span>
+          <span>Terminal</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <Link className="nav-cta" to="/#contact" onClick={closeMenu}>
+          Let's talk <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </div>
 
       <button
-        className="terminal-trigger"
+        className="mobile-menu-toggle"
         type="button"
-        onClick={onOpenTerminal}
-        aria-label="Open developer terminal"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
       >
-        <span className="terminal-trigger-icon" aria-hidden="true">$_</span>
-        <span>Terminal</span>
-        <kbd>⌘ K</kbd>
+        {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
       </button>
-
-      <Link className="nav-cta" to="/#contact">
-        Let's talk <ArrowUpRight size={15} aria-hidden="true" />
-      </Link>
     </nav>
   );
 }
@@ -172,17 +196,6 @@ function ProjectCard({ project }) {
 }
 
 function Projects() {
-  const [activeFilter, setActiveFilter] = useState("All");
-  const filters = [
-    "All",
-    ...new Set(projects.map((project) => project.category).filter(Boolean)),
-  ];
-
-  const filteredProjects =
-    activeFilter === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeFilter);
-
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="section-heading">
@@ -199,23 +212,9 @@ function Projects() {
         </p>
       </div>
 
-      <div className="project-filters" role="group" aria-label="Filter projects">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={activeFilter === filter ? "filter-chip active" : "filter-chip"}
-            onClick={() => setActiveFilter(filter)}
-            aria-pressed={activeFilter === filter}
-          >
-            {filter}
-          </button>
-        ))}
-      </div>
-
       <motion.div layout className="project-grid">
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </AnimatePresence>
