@@ -4,5 +4,5 @@ export const galleryByProject = {
   "shootersam": [],
   "obstacle-assault": [],
   "dungeon-escape": [],
-  "additional-unreal-exercise": [],
+  "battle-blaster": [],
 };
