@@ -116,6 +116,8 @@ export function ProjectGallery({ project }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, items.length]);
 
+  if (items.length === 0) return null;
+
   return (
     <>
       <section className="project-gallery-section" aria-labelledby="project-gallery-title">

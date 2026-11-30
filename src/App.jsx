@@ -8,8 +8,8 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Download,
-  ExternalLink,
+  Menu,
+  X,
 } from "lucide-react";
 import {
   BrowserRouter,
@@ -26,7 +26,6 @@ import SkillsShowcase from "./components/SkillsShowcase.jsx";
 import AboutSection from "./components/AboutSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
-import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
 import { siteConfig, isConfigured } from "./data/siteConfig.js";
@@ -85,33 +84,55 @@ function InteractionLayer() {
 }
 
 function Navbar({ onOpenTerminal }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <nav className="navbar" aria-label="Main navigation">
-      <Link className="logo" to="/" aria-label={`${siteConfig.name} home`}>
+      <Link className="logo" to="/" aria-label={`${siteConfig.name} home`} onClick={closeMenu}>
         ADITYA<span>.</span>
       </Link>
 
-      <div className="nav-links">
-        <Link to="/#work">Work</Link>
-        <Link to="/#skills">Skills</Link>
-        <Link to="/#about">About</Link>
-        <Link to="/#contact">Contact</Link>
+      <div
+        className={menuOpen ? "nav-links is-open" : "nav-links"}
+        id="primary-navigation"
+      >
+        <Link to="/#work" onClick={closeMenu}>Work</Link>
+        <Link to="/#skills" onClick={closeMenu}>Skills</Link>
+        <Link to="/#about" onClick={closeMenu}>About</Link>
+        <Link to="/#contact" onClick={closeMenu}>Contact</Link>
+      </div>
+
+      <div className="nav-actions">
+        <button
+          className="terminal-trigger"
+          type="button"
+          onClick={() => {
+            closeMenu();
+            onOpenTerminal();
+          }}
+          aria-label="Open developer terminal"
+        >
+          <span className="terminal-trigger-icon" aria-hidden="true">$_</span>
+          <span>Terminal</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <Link className="nav-cta" to="/#contact" onClick={closeMenu}>
+          Let's talk <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </div>
 
       <button
-        className="terminal-trigger"
+        className="mobile-menu-toggle"
         type="button"
-        onClick={onOpenTerminal}
-        aria-label="Open developer terminal"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
       >
-        <span className="terminal-trigger-icon" aria-hidden="true">$_</span>
-        <span>Terminal</span>
-        <kbd>⌘ K</kbd>
+        {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
       </button>
-
-      <Link className="nav-cta" to="/#contact">
-        Let's talk <ArrowUpRight size={15} aria-hidden="true" />
-      </Link>
     </nav>
   );
 }
@@ -165,7 +186,7 @@ function ProjectCard({ project }) {
             ))}
           </div>
           <div className="card-discover">
-            EXPLORE PROJECT
+            VIEW LEARNING NOTES
             <ArrowRight size={14} aria-hidden="true" />
           </div>
         </div>
@@ -175,49 +196,25 @@ function ProjectCard({ project }) {
 }
 
 function Projects() {
-  const [activeFilter, setActiveFilter] = useState("All");
-  const filters = [
-    "All",
-    ...new Set(projects.map((project) => project.category).filter(Boolean)),
-  ];
-
-  const filteredProjects =
-    activeFilter === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeFilter);
-
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">A SELECTION OF MY WORK</p>
+          <p className="eyebrow">GUIDED UNREAL ENGINE PROTOTYPES</p>
           <h2 id="work-title">
-            Things I've been <span>building.</span>
+            Learning through <span>practice.</span>
           </h2>
         </div>
         <p className="section-note">
-          Games, experiments and technical explorations. Each project has a
-          story behind it.
+          Four small Unreal Engine prototypes completed by following
+          educational video courses. These are guided learning exercises,
+          not independently designed games.
         </p>
-      </div>
-
-      <div className="project-filters" role="group" aria-label="Filter projects">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={activeFilter === filter ? "filter-chip active" : "filter-chip"}
-            onClick={() => setActiveFilter(filter)}
-            aria-pressed={activeFilter === filter}
-          >
-            {filter}
-          </button>
-        ))}
       </div>
 
       <motion.div layout className="project-grid">
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </AnimatePresence>
@@ -246,8 +243,8 @@ function HomePage({ onOpenTerminal }) {
     >
       <a href="#main-content" className="skip-link">Skip to content</a>
       <PageMeta
-        title="Aditya | Game Developer & Creative Technologist"
-        description="Explore Aditya's portfolio of game development, Unity, Unreal Engine, C++ programming, gameplay systems and creative projects."
+        title="Aditya | Game Development Student — Unreal Engine"
+        description="Aditya is a game development student focused on Unreal Engine, C++ foundations and guided Unreal prototypes, with Unity college coursework."
         path="/"
         structuredData={personSchema}
       />
@@ -367,8 +364,8 @@ function ProjectDetails({ onOpenTerminal }) {
             <strong>{project.status || "In progress"}</strong>
           </div>
           <div>
-            <span>DISTRIBUTION</span>
-            <strong>{project.build?.host || "Not published yet"}</strong>
+            <span>LEARNING CONTEXT</span>
+            <strong>{project.context || "Guided video course"}</strong>
           </div>
         </div>
 
@@ -377,6 +374,12 @@ function ProjectDetails({ onOpenTerminal }) {
             <p className="eyebrow">PROJECT OVERVIEW</p>
             <h2>Behind the <span>project.</span></h2>
             <p className="detail-description">{project.description}</p>
+            {project.courseNote && (
+              <p className="detail-description">
+                <strong>COURSE CONTEXT: </strong>
+                {project.courseNote}
+              </p>
+            )}
           </div>
           <div className="technical-focus">
             <p className="eyebrow">TECHNICAL FOCUS</p>
@@ -390,7 +393,6 @@ function ProjectDetails({ onOpenTerminal }) {
         </section>
 
         <ProjectGallery project={project} />
-        <ProjectDownloads project={project} />
       </main>
 
       <Footer />

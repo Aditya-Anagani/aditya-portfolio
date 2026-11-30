@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://aditya-portfolio-xi-nine.vercel.app/</loc>
   </url>
-
   <url>
-    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/unity-rpg</loc>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/shootersam</loc>
   </url>
-
   <url>
-    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/unreal-action-rpg</loc>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/obstacle-assault</loc>
   </url>
-
   <url>
-    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/math-maze</loc>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/dungeon-escape</loc>
   </url>
-
+  <url>
+    <loc>https://aditya-portfolio-xi-nine.vercel.app/projects/battle-blaster</loc>
+  </url>
 </urlset>

@@ -1,15 +1,15 @@
-// Update these values before publishing your portfolio.
+// Public portfolio configuration. Keep private credentials out of this file.
 // Use real public profile URLs. Do not put API keys or private credentials here.
 export const siteConfig = {
   name: "Aditya",
-  role: "Game Developer & Creative Technologist",
+  role: "Game Development Student | Unreal Engine Focus",
   email: "adityaanagani14@gmail.com",
   githubUrl: "https://github.com/Aditya-Anagani",
   linkedinUrl: "https://www.linkedin.com/in/aditya-anagani-3b329a336/",
   resumePath: "/resume.pdf",
-  resumeAvailable: true, // Set to true after placing public/resume.pdf in the project.
+  resumeAvailable: true, // public/resume.pdf is present in this repository.
   description:
-    "Game development student exploring gameplay programming, interactive experiences and creative technology.",
+    "Computer Science and Game Development student focused on Unreal Engine, C++ foundations and guided game-development practice, with Unity college coursework.",
   siteUrl: "https://aditya-portfolio-xi-nine.vercel.app",
 };
 

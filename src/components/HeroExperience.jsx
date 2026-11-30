@@ -25,27 +25,27 @@ import {
 
 const focusOptions = {
   gameplay: {
-    label: "GAMEPLAY DEVELOPMENT",
-    title: "Building systems that feel right.",
+    label: "UNREAL ENGINE",
+    title: "Learning to build interactive worlds.",
     description:
-      "Character movement, camera systems, input handling and gameplay mechanics.",
-    tag: "GAMEPLAY",
+      "Unreal Engine is my primary game engine. I'm building familiarity through guided prototypes and hands-on practice.",
+    tag: "UNREAL",
   },
 
   engineering: {
-    label: "TECHNICAL EXPLORATION",
-    title: "Understanding how things work.",
+    label: "C++ & PROGRAMMING",
+    title: "Building strong technical foundations.",
     description:
-      "Exploring C++, algorithms, game architecture and solving technical challenges.",
-    tag: "ENGINEERING",
+      "Developing my programming foundations with C++ and learning how code supports game development.",
+    tag: "C++",
   },
 
   creative: {
-    label: "CREATIVE TECHNOLOGY",
-    title: "Turning ideas into experiences.",
+    label: "UNITY COURSEWORK",
+    title: "Learning across game engines.",
     description:
-      "Combining development, visual storytelling and interactive design.",
-    tag: "CREATE",
+      "Using Unity as part of two semesters of college coursework, alongside my primary focus on Unreal Engine.",
+    tag: "UNITY",
   },
 };
 
@@ -140,21 +140,22 @@ export default function HeroExperience() {
         </div>
 
         <p className="hero-eyebrow">
-          GAME DEVELOPER / CREATIVE TECHNOLOGIST
+          GAME DEVELOPMENT STUDENT / UNREAL ENGINE FOCUS
         </p>
 
         <h1 className="hero-title">
-          I build
+          Learning to
           <br />
-          interactive
+          build
           <br />
           <span>worlds.</span>
         </h1>
 
         <p className="hero-description">
           Hey, I'm Aditya. A Computer Science and Game
-          Development student exploring gameplay programming,
-          interactive experiences and creative technology.
+          Development student focused on Unreal Engine. I'm
+          building my foundations through guided prototypes
+          and C++ learning, with Unity as college coursework.
         </p>
 
         <div className="hero-actions">
@@ -187,7 +188,7 @@ export default function HeroExperience() {
 
           <div>
             <span>MY CURRENT FOCUS</span>
-            <p>Creating interactive experiences.</p>
+            <p>Learning Unreal Engine and C++.</p>
           </div>
         </div>
       </motion.div>
@@ -197,7 +198,7 @@ export default function HeroExperience() {
       <div className="hero-scene-column">
 
         <div className="hero-scene-heading">
-          <span>01 / CREATIVE ENGINEERING</span>
+          <span>01 / UNREAL ENGINE DEVELOPMENT</span>
           <span className="hero-live-indicator">
             <i />
             INTERACTIVE SCENE

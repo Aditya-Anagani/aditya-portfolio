@@ -122,7 +122,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
       case "about":
         addResponse(
           "I'm Aditya, a B.Sc. (Hons) Computer Science and Game Development student.\n\n" +
-            "I'm interested in game development, gameplay programming, interactive experiences and creative technology."
+            "Unreal Engine is my primary game engine. I'm learning through guided Unreal prototypes and building my C++ foundations. I have also used Unity for two semesters of college coursework."
         );
         break;
 
@@ -134,12 +134,13 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
 
       case "skills":
         addResponse(
-          "TECHNOLOGIES I'VE EXPLORED\n\n" +
-            "Languages: C++, C#\n" +
-            "Game engines: Unity, Unreal Engine\n" +
-            "Gameplay: Enhanced Input, Cinemachine\n" +
-            "Tools: Git, DaVinci Resolve\n\n" +
-            "I'm continually learning and expanding my toolkit."
+          "CURRENT TOOLKIT\n\n" +
+            "Primary engine: Unreal Engine\n" +
+            "Programming foundations: C++\n" +
+            "Visual scripting: Unreal Blueprints\n" +
+            "College coursework: Unity and C#\n" +
+            "Creative tool: DaVinci Resolve\n\n" +
+            "I'm continuing to build my skills through guided practice and coursework."
         );
         break;
 
@@ -151,8 +152,8 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
 
       case "resume":
         addResponse(
-          "My resume is not published yet.\n\n" +
-            "A PDF will be available here once it has been added to the portfolio."
+          "My resume is available as a PDF.\n\n" +
+            "Use the Download resume link on the homepage or in the contact section."
         );
         break;
 
