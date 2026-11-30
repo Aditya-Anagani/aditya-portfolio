@@ -1,128 +1,110 @@
-
 export const projects = [
   {
-    slug: "unity-rpg",
+    slug: "shootersam",
     number: "01",
-    title: "Third-Person RPG",
-    category: "Game Development",
-    status: "In Development",
-    coverClass: "unity",
-    symbol: "◈",
-
-    summary:
-      "A third-person RPG prototype exploring character movement, camera controls and interactive gameplay.",
-
-    description:
-      "A personal game development project focused on building a responsive third-person character controller and experimenting with different gameplay systems.",
-
-    engine: "Unity",
-
-    technologies: [
-      "Unity",
-      "C#",
-      "Cinemachine",
-      "Input System"
-    ],
-
-    technicalFocus: [
-      "Third-person character movement",
-      "Camera control and hard lock-on",
-      "Dodge and jump animation systems",
-      "Animation and movement integration"
-    ],
-
-    build: {
-      platform: "Windows",
-      host: "itch.io / Cloudflare R2",
-      size: null,
-      url: ""
-    },
-
-    itchUrl: "",
-    sourceUrl: ""
-  },
-
-  {
-    slug: "unreal-action-rpg",
-    number: "02",
-    title: "Unreal Action RPG",
-    category: "Gameplay Programming",
-    status: "In Development",
+    title: "ShooterSam",
+    category: "Guided Learning",
+    status: "Course Prototype",
     coverClass: "unreal",
     symbol: "✳",
-
+    learningProject: true,
     summary:
-      "An action RPG prototype focused on gameplay programming, character movement and animation systems.",
-
+      "A small Unreal Engine prototype completed by following a video course. Included here as a guided learning exercise, not as an independently designed game.",
     description:
-      "A project exploring Unreal Engine gameplay development using C++, Enhanced Input and animation-driven character mechanics.",
-
+      "ShooterSam is one of four small Unreal Engine prototypes completed by following video-course lessons. The project documents guided practice with an Unreal Engine game project and its included assets and systems. No independent feature additions are claimed.",
     engine: "Unreal Engine",
-
-    technologies: [
-      "Unreal Engine",
-      "C++",
-      "Blueprints",
-      "Enhanced Input"
-    ],
-
+    technologies: ["Unreal Engine", "Guided coursework", "Windows prototype"],
     technicalFocus: [
-      "Character movement and sprinting",
-      "Enhanced Input integration",
-      "Directional dodge animations",
-      "Animation montage workflows",
-      "Character animation retargeting"
+      "Following a structured video-course workflow",
+      "Working with an Unreal Engine project and its supplied assets",
+      "Testing a packaged Windows prototype",
     ],
-
     build: {
       platform: "Windows",
-      host: "itch.io / Cloudflare R2",
-      size: null,
-      url: ""
+      host: "Not publicly distributed",
     },
-
     itchUrl: "",
-    sourceUrl: ""
+    sourceUrl: "",
   },
-
   {
-    slug: "math-maze",
+    slug: "obstacle-assault",
+    number: "02",
+    title: "ObstacleAssault",
+    category: "Guided Learning",
+    status: "Course Prototype",
+    coverClass: "unreal",
+    symbol: "◈",
+    learningProject: true,
+    summary:
+      "A guided Unreal Engine obstacle-course prototype completed while following an educational video course.",
+    description:
+      "ObstacleAssault is a small Unreal Engine prototype completed by following a video course. It is presented as a record of guided practice and learning rather than an independently designed or extended game. No independent feature additions are claimed.",
+    engine: "Unreal Engine",
+    technologies: ["Unreal Engine", "Guided coursework", "Windows prototype"],
+    technicalFocus: [
+      "Following the course's project workflow",
+      "Working with the project assets and included systems",
+      "Testing a packaged Windows prototype",
+    ],
+    build: {
+      platform: "Windows",
+      host: "Not publicly distributed",
+    },
+    itchUrl: "",
+    sourceUrl: "",
+  },
+  {
+    slug: "dungeon-escape",
     number: "03",
-    title: "Math Maze Escape",
-    category: "Algorithms",
-    status: "Prototype",
+    title: "DungeonEscape",
+    category: "Guided Learning",
+    status: "Course Prototype",
     coverClass: "maze",
     symbol: "▦",
-
+    learningProject: true,
     summary:
-      "A C++ maze game exploring pathfinding and algorithmic problem-solving.",
-
+      "A small Unreal Engine dungeon prototype completed by following a video course.",
     description:
-      "An educational game development project built around maze navigation and shortest-path exploration using Dijkstra's algorithm.",
-
-    engine: "C++",
-
-    technologies: [
-      "C++",
-      "Dijkstra's Algorithm",
-      "Data Structures"
-    ],
-
+      "DungeonEscape is a course-guided Unreal Engine prototype. It is included to document learning through a hands-on video-course exercise. The implementation follows the course material; no independent feature additions are claimed.",
+    engine: "Unreal Engine",
+    technologies: ["Unreal Engine", "Guided coursework", "Windows prototype"],
     technicalFocus: [
-      "Dijkstra shortest-path algorithm",
-      "Maze navigation logic",
-      "C++ game logic",
-      "Algorithmic problem-solving"
+      "Following a structured Unreal Engine learning workflow",
+      "Working with a supplied environment and project assets",
+      "Testing a packaged Windows prototype",
     ],
-
     build: {
       platform: "Windows",
-      host: "itch.io / Cloudflare R2",
-      size: null,
-      url: ""
+      host: "Not publicly distributed",
     },
-
     itchUrl: "",
-    sourceUrl: ""
-  }
+    sourceUrl: "",
+  },
+  {
+    slug: "additional-unreal-exercise",
+    number: "04",
+    title: "Additional Unreal Exercise",
+    category: "Guided Learning",
+    status: "Course Prototype",
+    coverClass: "unreal",
+    symbol: "◇",
+    learningProject: true,
+    summary:
+      "A fourth small Unreal Engine prototype completed as part of guided video-course learning.",
+    description:
+      "This entry represents the fourth Unreal Engine course prototype in the learning collection. It is listed as a guided exercise, not as an independently designed game. The specific project title and course details can be added when they are available.",
+    engine: "Unreal Engine",
+    technologies: ["Unreal Engine", "Guided coursework", "Windows prototype"],
+    technicalFocus: [
+      "Practising through guided course material",
+      "Working in an Unreal Engine project",
+      "Reviewing a packaged Windows prototype",
+    ],
+    build: {
+      platform: "Windows",
+      host: "Not publicly distributed",
+    },
+    itchUrl: "",
+    sourceUrl: "",
+  },
 ];
