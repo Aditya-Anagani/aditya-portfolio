@@ -1,4 +1,3 @@
-
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 
@@ -16,50 +15,59 @@ import {
 const journey = [
   {
     number: "01",
-    icon: Code2,
-    title: "Programming foundations",
+    icon: Gamepad2,
+    title: "Unreal Engine focus",
     description:
-      "Exploring computer science, programming fundamentals, C++, C# and problem-solving through practical projects.",
-    tags: ["C++", "C#", "Algorithms"],
+      "Unreal Engine is my primary game engine. I'm building familiarity with its tools and workflows through small, guided video-course prototypes.",
+    tags: ["Unreal Engine", "Primary focus", "Guided learning"],
   },
   {
     number: "02",
-    icon: Gamepad2,
-    title: "Game development",
+    icon: Code2,
+    title: "Programming foundations",
     description:
-      "Experimenting with Unity and Unreal Engine, building character controllers, camera systems and gameplay mechanics.",
-    tags: ["Unity", "Unreal Engine", "Gameplay"],
+      "Developing my programming foundations with C++ and exploring how code supports interactive game experiences.",
+    tags: ["C++", "Programming", "Game development"],
   },
   {
     number: "03",
     icon: Terminal,
-    title: "Systems & experimentation",
+    title: "Unity coursework",
     description:
-      "Exploring gameplay architecture, animation workflows, input systems and algorithms through independent development.",
-    tags: ["Game Systems", "Animation", "Pathfinding"],
+      "Using Unity as part of my college studies, with two semesters of coursework alongside my main focus on Unreal Engine.",
+    tags: ["Unity", "C#", "College"],
   },
   {
     number: "04",
     icon: Sparkles,
     title: "Creative exploration",
     description:
-      "Combining technical development with visual storytelling, video editing and creative collaboration.",
-    tags: ["DaVinci Resolve", "Editing", "Creative Work"],
+      "Combining technical learning with visual storytelling, video editing and creative collaboration.",
+    tags: ["DaVinci Resolve", "Editing", "Creative work"],
   },
 ];
 
 const experiences = [
   {
     icon: Gamepad2,
-    label: "PERSONAL DEVELOPMENT",
-    title: "Independent Game Development",
+    label: "GUIDED GAME DEVELOPMENT",
+    title: "Unreal Engine Course Prototypes",
     description:
-      "Developing personal game projects using Unity, Unreal Engine and C++. Exploring gameplay mechanics, character movement, camera systems and algorithms.",
+      "Completed four small, playable Unreal Engine prototypes by following educational video courses. They are guided learning exercises; I am not presenting them as independently designed or extended games.",
     highlights: [
-      "Unity third-person RPG",
-      "Unreal Engine Action RPG",
-      "Math Maze Escape",
+      "ShooterSam",
+      "ObstacleAssault",
+      "DungeonEscape",
+      "Additional Unreal exercise",
     ],
+  },
+  {
+    icon: Code2,
+    label: "COLLEGE COURSEWORK",
+    title: "Unity — Two Semesters",
+    description:
+      "Used Unity during two semesters of college coursework. This is my academic experience with a second game engine; Unreal Engine remains my primary focus.",
+    highlights: ["Unity", "C#", "Academic game development"],
   },
   {
     icon: Users,
@@ -104,7 +112,6 @@ function JourneyCard({ item, index }) {
       </div>
 
       <h3>{item.title}</h3>
-
       <p>{item.description}</p>
 
       <div className="about-tags">
@@ -133,9 +140,7 @@ function ExperienceCard({ item, index }) {
 
       <div className="experience-content">
         <span className="about-eyebrow">{item.label}</span>
-
         <h3>{item.title}</h3>
-
         <p>{item.description}</p>
 
         <div className="experience-highlights">
@@ -154,11 +159,7 @@ function ExperienceCard({ item, index }) {
 export default function AboutSection() {
   return (
     <section className="about-v2" id="about">
-
-      {/* INTRODUCTION */}
-
       <div className="about-intro-grid">
-
         <motion.div
           className="about-intro-copy"
           initial={{ opacity: 0, y: 25 }}
@@ -175,36 +176,30 @@ export default function AboutSection() {
           </h2>
 
           <p className="about-lead">
-            I'm Aditya, a Computer Science and Game
-            Development student with an interest in
-            building interactive experiences.
+            I'm Aditya, a Computer Science and Game Development student with
+            Unreal Engine as my primary game-development focus.
           </p>
 
           <p className="about-body">
-            I enjoy understanding how things work,
-            experimenting with different technologies
-            and turning ideas into functional projects.
-            My interests span gameplay programming,
-            game systems, algorithms and creative
-            technology.
+            I enjoy understanding how games and interactive systems work.
+            I'm currently learning through small Unreal Engine prototypes
+            completed by following video courses, while building my
+            programming foundations with C++.
           </p>
 
           <p className="about-body">
-            I'm currently focused on improving my
-            development skills through hands-on projects
-            and exploring opportunities to learn,
-            collaborate and contribute.
+            I've also used Unity across two semesters of college coursework.
+            It gives me academic experience with another engine, while my
+            main direction remains Unreal Engine.
           </p>
 
           <div className="about-intro-links">
             <Link to="/#work" className="about-work-link">
-              Explore my projects
+              Explore my learning projects
               <ArrowUpRight size={16} />
             </Link>
           </div>
         </motion.div>
-
-        {/* EDUCATION */}
 
         <motion.div
           className="education-card"
@@ -217,26 +212,14 @@ export default function AboutSection() {
             <div className="education-icon">
               <GraduationCap size={25} />
             </div>
-
             <span>EDUCATION</span>
           </div>
 
           <div className="education-details">
-            <span className="education-degree">
-              UNDERGRADUATE
-            </span>
-
-            <h3>
-              B.Sc. (Hons)
-            </h3>
-
-            <h4>
-              Computer Science & Game Development
-            </h4>
-
-            <p className="education-college">
-              ICAT Design & Media
-            </p>
+            <span className="education-degree">UNDERGRADUATE</span>
+            <h3>B.Sc. (Hons)</h3>
+            <h4>Computer Science & Game Development</h4>
+            <p className="education-college">ICAT Design & Media</p>
 
             <div className="education-divider" />
 
@@ -245,7 +228,6 @@ export default function AboutSection() {
                 <span>GRADUATION</span>
                 <strong>2029</strong>
               </div>
-
               <div>
                 <span>FIELD</span>
                 <strong>Game Development</strong>
@@ -258,13 +240,9 @@ export default function AboutSection() {
             <span>Learning through building.</span>
           </div>
         </motion.div>
-
       </div>
 
-      {/* DEVELOPMENT JOURNEY */}
-
       <div className="journey-section">
-
         <div className="about-section-heading">
           <div>
             <p className="eyebrow">THE DEVELOPMENT JOURNEY</p>
@@ -274,56 +252,39 @@ export default function AboutSection() {
               <span>Always building.</span>
             </h2>
           </div>
-
           <p>
-            A look at the areas I've been exploring
-            through education and hands-on development.
+            The engines, programming foundations and creative areas I've been
+            exploring through education and guided practice.
           </p>
         </div>
 
         <div className="journey-grid">
           {journey.map((item, index) => (
-            <JourneyCard
-              key={item.number}
-              item={item}
-              index={index}
-            />
+            <JourneyCard key={item.number} item={item} index={index} />
           ))}
         </div>
-
       </div>
 
-      {/* EXPERIENCE */}
-
       <div className="experience-section">
-
         <div className="about-section-heading">
           <div>
-            <p className="eyebrow">PROJECTS & EXPERIENCE</p>
+            <p className="eyebrow">LEARNING & EXPERIENCE</p>
             <h2>
-              Things I've been <span>involved in.</span>
+              How I'm <span>developing.</span>
             </h2>
           </div>
-
           <p>
-            My experience so far comes from independent
-            projects, creative work and volunteering.
+            A transparent look at my guided game-development practice,
+            academic coursework and creative activities.
           </p>
         </div>
 
         <div className="experience-list">
           {experiences.map((item, index) => (
-            <ExperienceCard
-              key={item.title}
-              item={item}
-              index={index}
-            />
+            <ExperienceCard key={item.title} item={item} index={index} />
           ))}
         </div>
-
       </div>
-
-      {/* CLOSING STATEMENT */}
 
       <motion.div
         className="about-closing"
@@ -333,17 +294,14 @@ export default function AboutSection() {
       >
         <div>
           <p className="eyebrow">WHAT'S NEXT?</p>
-
           <h3>
             Still learning.
             <br />
             <span>Just getting started.</span>
           </h3>
-
           <p>
-            I'm interested in internships, collaborations
-            and opportunities where I can grow as a
-            developer while contributing to meaningful work.
+            I'm interested in game-development internships, collaborations and
+            opportunities to keep learning while contributing to a team.
           </p>
         </div>
 
@@ -352,7 +310,6 @@ export default function AboutSection() {
           <ArrowUpRight size={17} />
         </Link>
       </motion.div>
-
     </section>
   );
 }
