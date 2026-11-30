@@ -8,6 +8,8 @@ export const projects = [
     coverClass: "unreal",
     symbol: "✳",
     learningProject: true,
+    context: "Guided video course",
+    courseNote: "Completed by following video-course lessons. No independent feature additions are claimed.",
     summary:
       "A small Unreal Engine prototype completed by following a video course. Included here as a guided learning exercise, not as an independently designed game.",
     description:
@@ -35,6 +37,8 @@ export const projects = [
     coverClass: "unreal",
     symbol: "◈",
     learningProject: true,
+    context: "Guided video course",
+    courseNote: "Completed by following video-course lessons. No independent feature additions are claimed.",
     summary:
       "A guided Unreal Engine obstacle-course prototype completed while following an educational video course.",
     description:
@@ -62,6 +66,8 @@ export const projects = [
     coverClass: "maze",
     symbol: "▦",
     learningProject: true,
+    context: "Guided video course",
+    courseNote: "Completed by following video-course lessons. No independent feature additions are claimed.",
     summary:
       "A small Unreal Engine dungeon prototype completed by following a video course.",
     description:
@@ -83,12 +89,14 @@ export const projects = [
   {
     slug: "additional-unreal-exercise",
     number: "04",
-    title: "Additional Unreal Exercise",
+    title: "Fourth Unreal Course Prototype",
     category: "Guided Learning",
     status: "Course Prototype",
     coverClass: "unreal",
     symbol: "◇",
     learningProject: true,
+    context: "Guided video course",
+    courseNote: "Completed by following video-course lessons. No independent feature additions are claimed.",
     summary:
       "A fourth small Unreal Engine prototype completed as part of guided video-course learning.",
     description:
