@@ -58,7 +58,7 @@ const experiences = [
       "ShooterSam",
       "ObstacleAssault",
       "DungeonEscape",
-      "Additional Unreal exercise",
+      "Fourth Unreal course prototype",
     ],
   },
   {
