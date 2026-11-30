@@ -87,9 +87,9 @@ export const projects = [
     sourceUrl: "",
   },
   {
-    slug: "additional-unreal-exercise",
+    slug: "battle-blaster",
     number: "04",
-    title: "Fourth Unreal Course Prototype",
+    title: "Battle Blaster",
     category: "Guided Learning",
     status: "Course Prototype",
     coverClass: "unreal",
@@ -98,9 +98,9 @@ export const projects = [
     context: "Guided video course",
     courseNote: "Completed by following video-course lessons. No independent feature additions are claimed.",
     summary:
-      "A fourth small Unreal Engine prototype completed as part of guided video-course learning.",
+      "A small Unreal Engine prototype titled Battle Blaster, completed by following a video course.",
     description:
-      "This entry represents the fourth Unreal Engine course prototype in the learning collection. It is listed as a guided exercise, not as an independently designed game. The specific project title and course details can be added when they are available.",
+      "Battle Blaster is one of four small Unreal Engine prototypes completed by following video-course lessons. It is included as a guided learning exercise, not as an independently designed or extended game. No independent feature additions are claimed.",
     engine: "Unreal Engine",
     technologies: ["Unreal Engine", "Guided coursework", "Windows prototype"],
     technicalFocus: [
