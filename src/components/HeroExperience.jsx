@@ -144,9 +144,9 @@ export default function HeroExperience() {
         </p>
 
         <h1 className="hero-title">
-          I build
+          Learning to
           <br />
-          interactive
+          build
           <br />
           <span>worlds.</span>
         </h1>
