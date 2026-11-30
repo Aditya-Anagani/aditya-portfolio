@@ -375,6 +375,12 @@ function ProjectDetails({ onOpenTerminal }) {
             <p className="eyebrow">PROJECT OVERVIEW</p>
             <h2>Behind the <span>project.</span></h2>
             <p className="detail-description">{project.description}</p>
+            {project.courseNote && (
+              <p className="detail-description">
+                <strong>COURSE CONTEXT: </strong>
+                {project.courseNote}
+              </p>
+            )}
           </div>
           <div className="technical-focus">
             <p className="eyebrow">TECHNICAL FOCUS</p>
