@@ -20,7 +20,8 @@ export default function PageMeta({
   title,
   description,
   path,
-  image,
+  image = siteConfig.ogImagePath,
+  imageAlt,
   structuredData,
   noIndex = false,
 }) {
@@ -39,6 +40,11 @@ export default function PageMeta({
         : `${siteUrl}${image.startsWith("/") ? image : `/${image}`}`
       : "";
 
+    const isDefaultImage = Boolean(image && image === siteConfig.ogImagePath);
+    const resolvedImageAlt = imageAlt || (isDefaultImage
+      ? "Aditya — Game Developer & Creative Technologist portfolio preview"
+      : title);
+
     document.title = title;
 
     upsertMeta("name", "description", description);
@@ -49,10 +55,14 @@ export default function PageMeta({
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:image", imageUrl);
+    upsertMeta("property", "og:image:width", isDefaultImage ? "1200" : "");
+    upsertMeta("property", "og:image:height", isDefaultImage ? "630" : "");
+    upsertMeta("property", "og:image:alt", imageUrl ? resolvedImageAlt : "");
     upsertMeta("name", "twitter:card", imageUrl ? "summary_large_image" : "summary");
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
     upsertMeta("name", "twitter:image", imageUrl);
+    upsertMeta("name", "twitter:image:alt", imageUrl ? resolvedImageAlt : "");
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -75,7 +85,7 @@ export default function PageMeta({
     } else {
       schema?.remove();
     }
-  }, [title, description, path, image, structuredData, noIndex, location.pathname]);
+  }, [title, description, path, image, imageAlt, structuredData, noIndex, location.pathname]);
 
   return null;
 }

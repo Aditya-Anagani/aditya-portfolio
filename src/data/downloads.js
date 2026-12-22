@@ -28,4 +28,16 @@ export const downloadsByProject = {
   "math-maze": {
     builds: [{ ...plannedWindowsBuild }],
   },
+  "shooter-sam": {
+    builds: [{ ...plannedWindowsBuild }],
+  },
+  "obstacle-assault": {
+    builds: [{ ...plannedWindowsBuild }],
+  },
+  "dungeon-escape": {
+    builds: [{ ...plannedWindowsBuild }],
+  },
+  "battle-blaster": {
+    builds: [{ ...plannedWindowsBuild }],
+  },
 };

@@ -27,6 +27,7 @@ import { ProjectGallery } from "./components/ProjectGallery.jsx";
 import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
+import { learningProjects } from "./data/learningProjects.js";
 import { siteConfig, isConfigured } from "./data/siteConfig.js";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
@@ -128,7 +129,11 @@ function Footer() {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({
+  project,
+  basePath = "/projects",
+  ctaLabel = "EXPLORE PROJECT",
+}) {
   return (
     <motion.article
       className="project-card"
@@ -140,9 +145,9 @@ function ProjectCard({ project }) {
       transition={{ duration: 0.25 }}
     >
       <Link
-        to={`/projects/${project.slug}`}
+        to={`${basePath}/${project.slug}`}
         className="project-card-link"
-        aria-label={`View ${project.title} project details`}
+        aria-label={`View ${project.title} details`}
       >
         <div className={`project-cover ${project.coverClass || ""}`}>
           <span className="project-number">{project.number}</span>
@@ -165,7 +170,7 @@ function ProjectCard({ project }) {
             ))}
           </div>
           <div className="card-discover">
-            EXPLORE PROJECT
+            {ctaLabel}
             <ArrowRight size={14} aria-hidden="true" />
           </div>
         </div>
@@ -226,6 +231,40 @@ function Projects() {
   );
 }
 
+function LearningSection() {
+  return (
+    <section
+      className="work-section learning-section"
+      id="learning"
+      aria-labelledby="learning-title"
+    >
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">GUIDED COURSEWORK</p>
+          <h2 id="learning-title">
+            Learning through <span>practice.</span>
+          </h2>
+        </div>
+        <p className="section-note">
+          Completed while following educational video courses. These are
+          guided learning exercises, not independently designed games.
+        </p>
+      </div>
+
+      <div className="project-grid learning-grid">
+        {learningProjects.map((project) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            basePath="/learning"
+            ctaLabel="VIEW LEARNING NOTES"
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function HomePage({ onOpenTerminal }) {
   const personSchema = {
     "@context": "https://schema.org",
@@ -256,6 +295,7 @@ function HomePage({ onOpenTerminal }) {
       <main id="main-content" tabIndex={-1}>
         <HeroExperience />
         <Projects />
+        <LearningSection />
         <SkillsShowcase />
         <AboutSection />
         <ContactSection />
@@ -296,9 +336,18 @@ function ProjectNotFound({ onOpenTerminal }) {
   );
 }
 
-function ProjectDetails({ onOpenTerminal }) {
+function ProjectDetails({
+  onOpenTerminal,
+  items = projects,
+  basePath = "/projects",
+  backTo = "/#work",
+  backLabel = "Back to selected work",
+  overviewEyebrow = "PROJECT OVERVIEW",
+  overviewAccent = "project.",
+  focusEyebrow = "TECHNICAL FOCUS",
+}) {
   const { slug } = useParams();
-  const project = projects.find((item) => item.slug === slug);
+  const project = items.find((item) => item.slug === slug);
 
   if (!project) return <ProjectNotFound onOpenTerminal={onOpenTerminal} />;
 
@@ -322,15 +371,15 @@ function ProjectDetails({ onOpenTerminal }) {
       <PageMeta
         title={`${project.title} | ${siteConfig.name}`}
         description={project.summary}
-        path={`/projects/${project.slug}`}
+        path={`${basePath}/${project.slug}`}
         structuredData={projectSchema}
       />
       <Navbar onOpenTerminal={onOpenTerminal} />
 
       <main id="main-content" tabIndex={-1} className="project-details-page">
-        <Link to="/#work" className="back-link">
+        <Link to={backTo} className="back-link">
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to selected work
+          {backLabel}
         </Link>
 
         <motion.section
@@ -376,12 +425,12 @@ function ProjectDetails({ onOpenTerminal }) {
 
         <section className="detail-content-grid">
           <div>
-            <p className="eyebrow">PROJECT OVERVIEW</p>
-            <h2>Behind the <span>project.</span></h2>
+            <p className="eyebrow">{overviewEyebrow}</p>
+            <h2>Behind the <span>{overviewAccent}</span></h2>
             <p className="detail-description">{project.description}</p>
           </div>
           <div className="technical-focus">
-            <p className="eyebrow">TECHNICAL FOCUS</p>
+            <p className="eyebrow">{focusEyebrow}</p>
             {(project.technicalFocus || []).map((item, index) => (
               <div className="focus-item" key={item}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
@@ -410,6 +459,21 @@ function AnimatedRoutes({ onOpenTerminal }) {
         <Route
           path="/projects/:slug"
           element={<ProjectDetails onOpenTerminal={onOpenTerminal} />}
+        />
+        <Route
+          path="/learning/:slug"
+          element={
+            <ProjectDetails
+              onOpenTerminal={onOpenTerminal}
+              items={learningProjects}
+              basePath="/learning"
+              backTo="/#learning"
+              backLabel="Back to learning exercises"
+              overviewEyebrow="LEARNING NOTES"
+              overviewAccent="exercise."
+              focusEyebrow="WHAT WAS PRACTICED"
+            />
+          }
         />
         <Route path="*" element={<ProjectNotFound onOpenTerminal={onOpenTerminal} />} />
       </Routes>

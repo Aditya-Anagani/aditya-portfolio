@@ -9,4 +9,8 @@ export const galleryByProject = {
   "unity-rpg": [],
   "unreal-action-rpg": [],
   "math-maze": [],
+  "shooter-sam": [],
+  "obstacle-assault": [],
+  "dungeon-escape": [],
+  "battle-blaster": [],
 };

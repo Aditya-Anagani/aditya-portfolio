@@ -358,6 +358,10 @@ a {
   gap: 19px;
 }
 
+.learning-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .project-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -607,7 +611,8 @@ a {
     flex-direction: column;
   }
 
-  .project-grid {
+  .project-grid,
+  .learning-grid {
     grid-template-columns: 1fr;
   }
 

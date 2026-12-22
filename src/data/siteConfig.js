@@ -8,6 +8,7 @@ export const siteConfig = {
   linkedinUrl: "https://www.linkedin.com/in/aditya-anagani-3b329a336/",
   resumePath: "/resume.pdf",
   resumeAvailable: true, // Set to true after placing public/resume.pdf in the project.
+  ogImagePath: "/og-image.png",
   description:
     "Game development student exploring gameplay programming, interactive experiences and creative technology.",
   siteUrl: "https://aditya-portfolio-xi-nine.vercel.app",
