@@ -8,8 +8,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Download,
-  ExternalLink,
 } from "lucide-react";
 import {
   BrowserRouter,
@@ -31,7 +29,9 @@ import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
 import { siteConfig, isConfigured } from "./data/siteConfig.js";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/react";
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 function InteractionLayer() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -122,7 +122,7 @@ function Footer() {
       <Link className="logo" to="/">
         ADITYA<span>.</span>
       </Link>
-      <p>Designed &amp; built with curiosity. © {new Date().getFullYear()}</p>
+      <p>Designed &amp; built with curiosity. © {CURRENT_YEAR}</p>
       <Link to="/#home">BACK TO TOP ↑</Link>
     </footer>
   );
@@ -275,10 +275,12 @@ function ProjectNotFound({ onOpenTerminal }) {
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.3 }}
     >
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <PageMeta
         title={`Project not found | ${siteConfig.name}`}
         description="The requested portfolio project could not be found."
         path="/404"
+        noIndex
       />
       <Navbar onOpenTerminal={onOpenTerminal} />
       <main id="main-content" tabIndex={-1} className="not-found">

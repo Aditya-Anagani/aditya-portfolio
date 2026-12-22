@@ -39,9 +39,8 @@ export function ProjectDownloads({ project }) {
             Take it for a <span>spin.</span>
           </h2>
           <p className="downloads-description">
-            Downloadable builds will appear here when they are packaged,
-            uploaded and tested. Smaller releases can be published through
-            itch.io; larger archives can use Cloudflare R2.
+            Downloadable builds will appear here once they are packaged,
+            tested and ready to share.
           </p>
         </div>
 

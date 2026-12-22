@@ -164,7 +164,7 @@ export default function HeroExperience() {
           </Link>
           {siteConfig.resumeAvailable && (
             <a
-              href="/resume.pdf"
+              href={siteConfig.resumePath}
               download="Aditya-Resume.pdf"
               className="secondary-button"
               aria-label="Download Aditya's resume as a PDF"

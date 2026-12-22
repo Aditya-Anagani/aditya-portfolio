@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronLeft,
@@ -77,6 +77,9 @@ function GalleryItem({ item, index, onOpen }) {
 export function ProjectGallery({ project }) {
   const items = galleryByProject[project.slug] || project.gallery || [];
   const [activeIndex, setActiveIndex] = useState(null);
+  const lightboxRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const previousFocusRef = useRef(null);
   const isOpen = activeIndex !== null && Boolean(items[activeIndex]);
   const activeItem = isOpen ? items[activeIndex] : null;
 
@@ -97,13 +100,32 @@ export function ProjectGallery({ project }) {
   useEffect(() => {
     if (!isOpen) return undefined;
 
+    previousFocusRef.current = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") closeGallery();
       if (event.key === "ArrowLeft") showPrevious();
       if (event.key === "ArrowRight") showNext();
+      if (event.key === "Tab" && lightboxRef.current) {
+        const focusables = lightboxRef.current.querySelectorAll(
+          'button:not([disabled]), [href], video[controls], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -111,6 +133,7 @@ export function ProjectGallery({ project }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus?.();
     };
     // The selected media and item count determine the active lightbox controls.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -154,9 +177,8 @@ export function ProjectGallery({ project }) {
               </div>
               <p className="gallery-empty-title">The visual archive is being prepared.</p>
               <p>
-                Gameplay screenshots, editor captures and video previews will appear here.
-                Add your media files to <code>public/images</code> or <code>public/videos</code>,
-                then register them in <code>src/data/projectMedia.js</code>.
+                Gameplay screenshots, editor captures and video previews are being curated
+                and will be published here soon.
               </p>
             </div>
             <div className="gallery-empty-slots" aria-hidden="true">
@@ -181,6 +203,7 @@ export function ProjectGallery({ project }) {
             onMouseDown={closeGallery}
           >
             <motion.div
+              ref={lightboxRef}
               className="gallery-lightbox-panel"
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -193,7 +216,7 @@ export function ProjectGallery({ project }) {
                   <span>PROJECT MEDIA</span>
                   <strong>{activeItem.caption || project.title}</strong>
                 </div>
-                <button type="button" onClick={closeGallery} aria-label="Close media viewer">
+                <button ref={closeButtonRef} type="button" onClick={closeGallery} aria-label="Close media viewer">
                   <X size={21} />
                 </button>
               </div>

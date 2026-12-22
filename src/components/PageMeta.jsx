@@ -22,6 +22,7 @@ export default function PageMeta({
   path,
   image,
   structuredData,
+  noIndex = false,
 }) {
   const location = useLocation();
 
@@ -41,7 +42,7 @@ export default function PageMeta({
     document.title = title;
 
     upsertMeta("name", "description", description);
-    upsertMeta("name", "robots", "index, follow");
+    upsertMeta("name", "robots", noIndex ? "noindex, follow" : "index, follow");
     upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:site_name", siteConfig.name);
     upsertMeta("property", "og:title", title);
@@ -74,7 +75,7 @@ export default function PageMeta({
     } else {
       schema?.remove();
     }
-  }, [title, description, path, image, structuredData, location.pathname]);
+  }, [title, description, path, image, structuredData, noIndex, location.pathname]);
 
   return null;
 }

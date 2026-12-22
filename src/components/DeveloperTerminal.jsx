@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { X, Terminal, ArrowUpRight } from "lucide-react";
+import { siteConfig } from "../data/siteConfig.js";
 
 const commandList = [
   "help",
@@ -33,6 +34,8 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
 
   const inputRef = useRef(null);
   const outputRef = useRef(null);
+  const windowRef = useRef(null);
+  const previousFocusRef = useRef(null);
   const navigate = useNavigate();
 
   // Keyboard shortcuts
@@ -43,7 +46,11 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
         event.key.toLowerCase() === "k"
       ) {
         event.preventDefault();
-        open ? onClose() : onOpen();
+        if (open) {
+          onClose();
+        } else {
+          onOpen();
+        }
       }
 
       if (event.key === "Escape" && open) {
@@ -58,11 +65,38 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
     };
   }, [open, onOpen, onClose]);
 
-  // Focus the input when the terminal opens
+  // Manage focus (focus input on open, trap Tab, restore on close)
   useEffect(() => {
-    if (open) {
-      inputRef.current?.focus();
-    }
+    if (!open) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    inputRef.current?.focus();
+
+    const handleTabTrap = (event) => {
+      if (event.key !== "Tab" || !windowRef.current) return;
+      const focusables = windowRef.current.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleTabTrap);
+
+    return () => {
+      window.removeEventListener("keydown", handleTabTrap);
+      previousFocusRef.current?.focus?.();
+    };
   }, [open]);
 
   // Automatically scroll to the latest terminal output
@@ -150,10 +184,23 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
         break;
 
       case "resume":
-        addResponse(
-          "My resume is not published yet.\n\n" +
-            "A PDF will be available here once it has been added to the portfolio."
-        );
+        if (siteConfig.resumeAvailable) {
+          addResponse(
+            "Starting resume download (Aditya-Resume.pdf)...\n\n" +
+              `If it doesn't start automatically, visit ${siteConfig.resumePath}.`
+          );
+          const link = document.createElement("a");
+          link.href = siteConfig.resumePath;
+          link.download = "Aditya-Resume.pdf";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        } else {
+          addResponse(
+            "My resume is not published yet.\n\n" +
+              "A PDF will be available here once it has been added to the portfolio."
+          );
+        }
         break;
 
       case "home":
@@ -229,6 +276,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
           onMouseDown={onClose}
         >
           <motion.section
+            ref={windowRef}
             className="terminal-window"
             role="dialog"
             aria-modal="true"
@@ -257,6 +305,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
               <div className="terminal-header-actions">
                 <span>ONLINE</span>
                 <button
+                  type="button"
                   className="terminal-close"
                   onClick={onClose}
                   aria-label="Close terminal"
@@ -329,6 +378,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
 
                 {commandList.slice(0, 6).map((command) => (
                   <button
+                    type="button"
                     key={command}
                     onClick={() => runCommand(command)}
                   >
