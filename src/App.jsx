@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   MotionConfig,
@@ -11,6 +11,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Download,
+  Eye,
   Mail,
 } from "lucide-react";
 import {
@@ -31,9 +32,17 @@ import ContactSection from "./components/ContactSection.jsx";
 import SectionRail from "./components/SectionRail.jsx";
 import TiltCard from "./components/TiltCard.jsx";
 import DijkstraDemo from "./components/DijkstraDemo.jsx";
-import ArcadeMiniGame from "./components/ArcadeMiniGame.jsx";
 import ProjectStepper from "./components/ProjectStepper.jsx";
+import Scene3DBackground from "./components/Scene3DBackground.jsx";
+import HudToolbar from "./components/HudToolbar.jsx";
+import ProjectQuickPeek from "./components/ProjectQuickPeek.jsx";
+import MagneticButton from "./components/MagneticButton.jsx";
+import { BlurReveal, ScrollRibbon } from "./components/ScrollReveal.jsx";
+import ProjectArt from "./components/ProjectArt.jsx";
+import { sfx } from "./utils/soundFx.js";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
+
+const ArcadeMiniGame = lazy(() => import("./components/ArcadeMiniGame.jsx"));
 import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
@@ -122,9 +131,11 @@ function Navbar({ onOpenTerminal }) {
         <kbd>⌘ K</kbd>
       </button>
 
-      <Link className="nav-cta" to="/#contact">
-        Let's talk <ArrowUpRight size={15} aria-hidden="true" />
-      </Link>
+      <MagneticButton>
+        <Link className="nav-cta" to="/#contact">
+          Let's talk <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
+      </MagneticButton>
     </nav>
   );
 }
@@ -268,16 +279,24 @@ function AtAGlanceStrip() {
   );
 }
 
-function FeaturedProjectSpotlight({ project }) {
+function FeaturedProjectSpotlight({ project, onQuickPeek }) {
   return (
     <TiltCard
       className="spotlight-card"
       maxTilt={3.5}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 26, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
+      <button
+        type="button"
+        className="card-quickpeek-btn"
+        onClick={() => onQuickPeek(project, "/projects")}
+        aria-label={`Quick preview ${project.title}`}
+      >
+        <Eye size={13} aria-hidden="true" /> Quick Preview
+      </button>
       <Link
         to={`/projects/${project.slug}`}
         className="spotlight-link"
@@ -285,7 +304,7 @@ function FeaturedProjectSpotlight({ project }) {
       >
         <div className={`spotlight-cover ${project.coverClass || ""}`}>
           <span className="spotlight-pill">FEATURED · {project.number}</span>
-          <span className="cover-symbol">{project.symbol || "◈"}</span>
+          <ProjectArt slug={project.slug} className="is-spotlight" />
           <span className="cover-category">{project.category}</span>
         </div>
 
@@ -324,17 +343,28 @@ function ProjectCard({
   project,
   basePath = "/projects",
   ctaLabel = "EXPLORE PROJECT",
+  onQuickPeek,
 }) {
   return (
     <TiltCard
       className="project-card"
       maxTilt={5.5}
       layout
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 26, filter: "blur(5px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
+      {onQuickPeek && (
+        <button
+          type="button"
+          className="card-quickpeek-btn"
+          onClick={() => onQuickPeek(project, basePath)}
+          aria-label={`Quick preview ${project.title}`}
+        >
+          <Eye size={13} aria-hidden="true" /> Preview
+        </button>
+      )}
       <Link
         to={`${basePath}/${project.slug}`}
         className="project-card-link"
@@ -344,7 +374,7 @@ function ProjectCard({
           <span className="project-number">{project.number}</span>
           <span className="project-status">{project.status}</span>
           <div className="cover-center">
-            <span className="cover-symbol">{project.symbol || "✳"}</span>
+            <ProjectArt slug={project.slug} />
           </div>
           <span className="cover-category">{project.category}</span>
         </div>
@@ -370,7 +400,7 @@ function ProjectCard({
   );
 }
 
-function Projects() {
+function Projects({ onQuickPeek }) {
   const [activeFilter, setActiveFilter] = useState("All");
   const filters = [
     "All",
@@ -431,7 +461,12 @@ function Projects() {
         })}
       </div>
 
-      {featuredProject && <FeaturedProjectSpotlight project={featuredProject} />}
+      {featuredProject && (
+        <FeaturedProjectSpotlight
+          project={featuredProject}
+          onQuickPeek={onQuickPeek}
+        />
+      )}
 
       <motion.div
         layout
@@ -439,7 +474,11 @@ function Projects() {
       >
         <AnimatePresence mode="popLayout">
           {gridProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              onQuickPeek={onQuickPeek}
+            />
           ))}
         </AnimatePresence>
       </motion.div>
@@ -447,14 +486,14 @@ function Projects() {
   );
 }
 
-function LearningSection() {
+function LearningSection({ onQuickPeek }) {
   return (
     <section
       className="work-section learning-section"
       id="learning"
       aria-labelledby="learning-title"
     >
-      <div className="section-heading">
+      <BlurReveal className="section-heading">
         <div>
           <p className="eyebrow">GUIDED UNREAL ENGINE COURSEWORK</p>
           <h2 id="learning-title">
@@ -465,7 +504,7 @@ function LearningSection() {
           Completed while following educational video courses. These are
           guided learning exercises, not independently designed games.
         </p>
-      </div>
+      </BlurReveal>
 
       <div className="project-grid learning-grid">
         {learningProjects.map((project) => (
@@ -474,6 +513,7 @@ function LearningSection() {
             project={project}
             basePath="/learning"
             ctaLabel="VIEW LEARNING NOTES"
+            onQuickPeek={onQuickPeek}
           />
         ))}
       </div>
@@ -481,7 +521,7 @@ function LearningSection() {
   );
 }
 
-function HomePage({ onOpenTerminal }) {
+function HomePage({ onOpenTerminal, onQuickPeek }) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -494,10 +534,10 @@ function HomePage({ onOpenTerminal }) {
   return (
     <motion.div
       className="site-shell"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
       <a href="#main-content" className="skip-link">Skip to content</a>
       <PageMeta
@@ -511,16 +551,27 @@ function HomePage({ onOpenTerminal }) {
 
       <main id="main-content" tabIndex={-1}>
         <HeroExperience />
-        <Projects />
+        <ScrollRibbon tone="hero" />
+        <Projects onQuickPeek={onQuickPeek} />
+        <ScrollRibbon />
         <AtAGlanceStrip />
+        <ScrollRibbon />
         <section className="lab-section" id="lab" aria-label="Interactive algorithm lab">
-          <DijkstraDemo />
+          <BlurReveal>
+            <DijkstraDemo />
+          </BlurReveal>
         </section>
-        <LearningSection />
+        <ScrollRibbon />
+        <LearningSection onQuickPeek={onQuickPeek} />
+        <ScrollRibbon />
         <SkillsShowcase />
+        <ScrollRibbon />
         <AboutSection />
+        <ScrollRibbon />
         <FaqSection />
+        <ScrollRibbon />
         <ContactSection />
+        <ScrollRibbon />
       </main>
 
       <Footer />
@@ -592,10 +643,10 @@ function ProjectDetails({
   return (
     <motion.div
       className="site-shell"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
       <a href="#main-content" className="skip-link">Skip to content</a>
       <PageMeta
@@ -634,7 +685,7 @@ function ProjectDetails({
             className={`detail-art project-cover ${project.coverClass || ""}`}
             whileHover={{ scale: 1.015 }}
           >
-            <span className="detail-art-symbol">{project.symbol || "✳"}</span>
+            <ProjectArt slug={project.slug} className="is-detail" />
           </motion.div>
         </motion.section>
 
@@ -716,13 +767,18 @@ function ProjectDetails({
   );
 }
 
-function AnimatedRoutes({ onOpenTerminal }) {
+function AnimatedRoutes({ onOpenTerminal, onQuickPeek }) {
   const location = useLocation();
 
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<HomePage onOpenTerminal={onOpenTerminal} />} />
+        <Route
+          path="/"
+          element={
+            <HomePage onOpenTerminal={onOpenTerminal} onQuickPeek={onQuickPeek} />
+          }
+        />
         <Route
           path="/projects/:slug"
           element={<ProjectDetails onOpenTerminal={onOpenTerminal} />}
@@ -788,12 +844,12 @@ function ScrollToHash() {
   return null;
 }
 
-function AppRoutes({ onOpenTerminal }) {
+function AppRoutes({ onOpenTerminal, onQuickPeek }) {
   return (
     <>
       <InteractionLayer />
       <ScrollToHash />
-      <AnimatedRoutes onOpenTerminal={onOpenTerminal} />
+      <AnimatedRoutes onOpenTerminal={onOpenTerminal} onQuickPeek={onQuickPeek} />
     </>
   );
 }
@@ -801,20 +857,74 @@ function AppRoutes({ onOpenTerminal }) {
 export default function App() {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [arcadeOpen, setArcadeOpen] = useState(false);
+  const [quickPeek, setQuickPeek] = useState(null);
+  const [grid3d, setGrid3d] = useState(true);
+  const [calmMode, setCalmMode] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [sparkId, setSparkId] = useState("coral");
+
+  const handleOpenQuickPeek = (item, basePath) => {
+    if (soundEnabled) sfx.open();
+    setQuickPeek({ item, basePath });
+  };
+
+  const handleCloseQuickPeek = () => {
+    if (soundEnabled) sfx.close();
+    setQuickPeek(null);
+  };
+
+  const handleChangeSpark = (preset) => {
+    setSparkId(preset.id);
+    document.documentElement.style.setProperty("--coral", preset.color);
+    document.documentElement.style.setProperty("--coral-deep", preset.deep);
+  };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={calmMode ? "always" : "user"}>
+      <Scene3DBackground enabled={grid3d} calm={calmMode} />
       <BrowserRouter>
-        <AppRoutes onOpenTerminal={() => setTerminalOpen(true)} />
+        <AppRoutes
+          onOpenTerminal={() => {
+            if (soundEnabled) sfx.open();
+            setTerminalOpen(true);
+          }}
+          onQuickPeek={handleOpenQuickPeek}
+        />
         <DeveloperTerminal
           open={terminalOpen}
           onOpen={() => setTerminalOpen(true)}
-          onClose={() => setTerminalOpen(false)}
-          onOpenGame={() => setArcadeOpen(true)}
+          onClose={() => {
+            if (soundEnabled) sfx.close();
+            setTerminalOpen(false);
+          }}
+          onOpenGame={() => {
+            if (soundEnabled) sfx.open();
+            setArcadeOpen(true);
+          }}
         />
-        <ArcadeMiniGame
-          open={arcadeOpen}
-          onClose={() => setArcadeOpen(false)}
+        <ProjectQuickPeek
+          item={quickPeek?.item || null}
+          basePath={quickPeek?.basePath || "/projects"}
+          onClose={handleCloseQuickPeek}
+        />
+        <Suspense fallback={null}>
+          <ArcadeMiniGame
+            open={arcadeOpen}
+            onClose={() => {
+              if (soundEnabled) sfx.close();
+              setArcadeOpen(false);
+            }}
+          />
+        </Suspense>
+        <HudToolbar
+          grid3d={grid3d}
+          onToggleGrid3d={() => setGrid3d((v) => !v)}
+          calmMode={calmMode}
+          onToggleCalmMode={() => setCalmMode((v) => !v)}
+          sparkId={sparkId}
+          onChangeSpark={handleChangeSpark}
+          soundEnabled={soundEnabled}
+          onToggleSound={() => setSoundEnabled((v) => !v)}
         />
       </BrowserRouter>
       <Analytics/>

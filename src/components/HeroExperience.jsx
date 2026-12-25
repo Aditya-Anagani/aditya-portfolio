@@ -1,8 +1,9 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
+  useScroll,
   useSpring,
   useTransform,
   useReducedMotion,
@@ -23,6 +24,7 @@ import {
   Download
 } from "lucide-react";
 import HeroParticles from "./HeroParticles.jsx";
+import MagneticButton from "./MagneticButton.jsx";
 
 const STACK_ITEMS = [
   "Unity",
@@ -70,6 +72,15 @@ export default function HeroExperience() {
   const [pulseCount, setPulseCount] = useState(0);
 
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, -54]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.28]);
+  const sceneParallaxY = useTransform(scrollYProgress, [0, 1], [0, 64]);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -140,22 +151,25 @@ export default function HeroExperience() {
   };
 
   return (
-    <section className="hero-experience" id="home">
+    <section ref={sectionRef} className="hero-experience" id="home">
       <HeroParticles />
 
       {/* LEFT CONTENT */}
 
       <motion.div
         className="hero-copy"
+        style={prefersReducedMotion ? {} : { y: copyParallaxY, opacity: copyOpacity }}
         initial={prefersReducedMotion ? false : {
           opacity: 0,
           y: 30,
+          filter: "blur(6px)",
         }}
         animate={{
           opacity: 1,
           y: 0,
+          filter: "blur(0px)",
         }}
-        transition={{ duration: 0.75 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="hero-status">
           <span className="hero-status-dot" />
@@ -181,10 +195,12 @@ export default function HeroExperience() {
         </p>
 
         <div className="hero-actions">
-          <Link to="/#work" className="primary-button">
-            Explore my work
-            <ArrowUpRight size={17} />
-          </Link>
+          <MagneticButton>
+            <Link to="/#work" className="primary-button">
+              Explore my work
+              <ArrowUpRight size={17} />
+            </Link>
+          </MagneticButton>
           {siteConfig.resumeAvailable && (
             <a
               href={siteConfig.resumePath}
@@ -236,7 +252,10 @@ export default function HeroExperience() {
 
       {/* RIGHT INTERACTIVE VISUAL */}
 
-      <div className="hero-scene-column">
+      <motion.div
+        className="hero-scene-column"
+        style={prefersReducedMotion ? {} : { y: sceneParallaxY }}
+      >
 
         <div className="hero-scene-heading">
           <span>01 / CREATIVE ENGINEERING</span>
@@ -461,7 +480,7 @@ export default function HeroExperience() {
           <p>{currentFocus.description}</p>
         </motion.div>
 
-      </div>
+      </motion.div>
 
     </section>
   );

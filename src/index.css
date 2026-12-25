@@ -5561,3 +5561,681 @@ div[id="roadmap"] {
     top: 14px;
   }
 }
+
+/* =========================================
+   3D PARALLAX, BLUR DEPTH & ENGINE HUD (preview/motion-3d)
+========================================= */
+
+/* 1. Fixed 3D wireframe terrain & polyhedra canvas (sits behind cards & text) */
+.scene-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep dark bands subtly translucent so the 3D canvas shines through open space */
+.work-section,
+.skills-section,
+.lab-section,
+.faq-section,
+.contact-v2 {
+  background: rgba(11, 33, 61, 0.74);
+  box-shadow: 0 0 0 100vmax rgba(11, 33, 61, 0.74);
+}
+
+.learning-section,
+.about-v2 {
+  background: rgba(13, 63, 92, 0.74);
+  box-shadow: 0 0 0 100vmax rgba(13, 63, 92, 0.74);
+}
+
+.kpi-strip-section {
+  background: rgba(10, 28, 53, 0.8);
+  box-shadow: 0 0 0 100vmax rgba(10, 28, 53, 0.8);
+}
+
+/* Keep foreground cards crisp & legible above the 3D depth plane */
+.project-card,
+.spotlight-card,
+.skill-card,
+.roadmap-card,
+.journey-card,
+.experience-card,
+.education-card,
+.dijkstra-lab,
+.contact-action-card,
+.build-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Keep hero cleanly opaque (uses its own HeroParticles layer) */
+.hero-experience {
+  z-index: 2;
+}
+
+/* Keep modals & floating HUD above the 3D depth canvas */
+.navbar { z-index: 900; }
+.section-rail { z-index: 800; }
+.terminal-overlay { z-index: 2000; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.gallery-lightbox { z-index: 2100; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+/* 3. Magnetic button wrapper */
+.magnetic-wrap {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* 4. Scroll-drawn glowing spine on About experience list */
+.experience-list.has-spine {
+  position: relative;
+  padding-left: 24px;
+}
+
+.experience-spine {
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 999px;
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--accent), var(--coral));
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+/* 5. Card Quick-Preview floating button */
+.card-quickpeek-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #f3fafe;
+  background: rgba(7, 23, 42, 0.76);
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover .card-quickpeek-btn,
+.project-card:focus-within .card-quickpeek-btn,
+.spotlight-card:hover .card-quickpeek-btn,
+.spotlight-card:focus-within .card-quickpeek-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-quickpeek-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06202c;
+}
+
+/* Push top-right status pill out smoothly when Quick Preview appears */
+.project-card .project-status,
+.spotlight-card .spotlight-status {
+  transition: opacity 0.18s ease;
+}
+
+.project-card:hover .project-status,
+.project-card:focus-within .project-status,
+.spotlight-card:hover .spotlight-status,
+.spotlight-card:focus-within .spotlight-status {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .card-quickpeek-btn {
+    opacity: 1;
+    transform: none;
+  }
+  .project-card .project-status {
+    display: none;
+  }
+}
+
+/* 6. Quick-Peek frosted depth modal */
+.quickpeek-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(4, 15, 30, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.quickpeek-modal {
+  width: min(760px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #0d2440;
+  border: 1px solid #2b6699;
+  box-shadow: 0 32px 75px rgba(0, 0, 0, 0.55), 0 0 40px rgba(34, 211, 238, 0.14);
+}
+
+.quickpeek-banner {
+  position: relative;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.quickpeek-banner .cover-symbol {
+  font-size: 86px;
+}
+
+.quickpeek-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #f3fafe;
+  background: rgba(7, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.quickpeek-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #f3fafe;
+  background: rgba(7, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.quickpeek-close:hover {
+  background: var(--coral);
+  color: #1f0904;
+  transform: rotate(90deg);
+}
+
+.quickpeek-body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quickpeek-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.quickpeek-engine {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.quickpeek-head h3 {
+  font-family: var(--heading-font);
+  font-size: clamp(22px, 3vw, 28px);
+  color: #f3fafe;
+  margin-top: 4px;
+}
+
+.quickpeek-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: #8fb1d0;
+}
+
+.quickpeek-desc {
+  color: #cfe4f7;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.quickpeek-focus ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 18px;
+  margin-top: 10px;
+}
+
+.quickpeek-focus li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12px;
+  color: #b7d3ec;
+}
+
+.quickpeek-focus li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.quickpeek-body .stepper-section {
+  margin: 0;
+  padding: 18px 20px;
+  background: #0a1f38;
+}
+
+.quickpeek-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #1e4b78;
+}
+
+/* 7. Floating Engine HUD Toolbar (bottom-left) */
+.hud-toolbar {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hud-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #eaf8ff;
+  background: rgba(11, 33, 61, 0.88);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(4, 15, 30, 0.38);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.hud-toggle-pill:hover,
+.hud-toggle-pill.is-open {
+  border-color: var(--coral);
+  transform: translateY(-2px);
+}
+
+.hud-panel {
+  width: 238px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(8, 24, 46, 0.92);
+  border: 1px solid #2b6699;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e4b78;
+}
+
+.hud-close-btn {
+  background: transparent;
+  border: none;
+  color: #98b8d6;
+  cursor: pointer;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+}
+
+.hud-close-btn:hover {
+  color: #f3fafe;
+}
+
+.hud-row-btn {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #1e4b78;
+  background: #0d2542;
+  color: #cfe4f7;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.hud-row-btn strong {
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  color: #8fb1d0;
+}
+
+.hud-row-btn.is-on {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.hud-row-btn.is-on strong {
+  color: var(--accent);
+}
+
+.hud-spark-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px 2px;
+  font-size: 11px;
+  color: #9ab9d7;
+  font-weight: 600;
+}
+
+.hud-spark-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-spark-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-spark-dot:hover {
+  transform: scale(1.12);
+}
+
+.hud-spark-dot.is-active {
+  border-color: #ffffff;
+  transform: scale(1.15);
+}
+
+@media (max-width: 640px) {
+  .quickpeek-focus ul {
+    grid-template-columns: 1fr;
+  }
+  .quickpeek-body {
+    padding: 20px 18px;
+  }
+  .hud-toolbar {
+    left: 12px;
+    bottom: 12px;
+  }
+  .hud-toggle-pill span {
+    display: none;
+  }
+  .hud-toggle-pill {
+    padding: 10px;
+  }
+}
+
+/* =========================================
+   SCROLL-SCRUBBED RIBBONS & BESPOKE INTERACTIVE ART
+========================================= */
+
+/* 1. Full-bleed scroll-scrubbed ribbon (never hidden by band clip-path / z-index) */
+.scroll-ribbon-wrap {
+  position: relative;
+  z-index: 25;
+  height: 4px;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-ribbon-track {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 211, 238, 0.14);
+}
+
+.scroll-ribbon-wrap.is-hero .scroll-ribbon-track {
+  background: rgba(11, 92, 115, 0.25);
+}
+
+.scroll-ribbon-fill {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #22d3ee 18%,
+    var(--coral) 50%,
+    #22d3ee 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.72), 0 0 22px rgba(255, 122, 89, 0.35);
+}
+
+/* 2. Bespoke Animated Project Artwork */
+.project-cover .cover-center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.project-art-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.26));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.project-art-svg.is-spotlight {
+  max-width: 390px;
+}
+
+.project-art-svg.is-detail {
+  max-width: 440px;
+}
+
+.project-art-svg.is-quickpeek {
+  max-width: 250px;
+}
+
+.project-card:hover .project-art-svg,
+.spotlight-card:hover .project-art-svg,
+.detail-art:hover .project-art-svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 12px 30px rgba(34, 211, 238, 0.32));
+}
+
+.art-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-spin 18s linear infinite;
+}
+
+.art-spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-spin 14s linear infinite reverse;
+}
+
+.art-orbit {
+  transform-origin: 160px 102px;
+  animation: art-wobble 7s ease-in-out infinite;
+}
+
+.art-radar-sweep {
+  transform-origin: 160px 100px;
+  animation: art-spin 4.2s linear infinite;
+}
+
+.art-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-pulse-kf 3.2s ease-in-out infinite;
+}
+
+.art-float-1 {
+  animation: art-bob 4.4s ease-in-out infinite;
+}
+
+.art-float-2 {
+  animation: art-bob 5.2s ease-in-out infinite reverse;
+}
+
+.art-path-flow {
+  animation: art-dash 2.4s linear infinite;
+}
+
+.art-blast {
+  animation: art-blast-kf 2.2s ease-out infinite;
+}
+
+.project-card:hover .art-path-flow,
+.spotlight-card:hover .art-orbit {
+  animation-duration: 1.2s;
+}
+
+@keyframes art-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes art-wobble {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes art-pulse-kf {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes art-bob {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes art-dash {
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes art-blast-kf {
+  0% { transform: translateX(-18px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateX(36px); opacity: 0; }
+}
+
+/* 3. Contact Beacon Radar Rings */
+.contact-beacon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+}
+
+.contact-beacon-wrap .contact-action-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-beacon-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 16px;
+  border: 1.5px solid var(--coral);
+  opacity: 0;
+  pointer-events: none;
+  animation: beacon-expand 3.2s ease-out infinite;
+}
+
+.contact-beacon-ring.ring-two {
+  animation-delay: 1.6s;
+  border-color: var(--accent);
+}
+
+@keyframes beacon-expand {
+  0% { transform: scale(0.88); opacity: 0.7; }
+  100% { transform: scale(1.72); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-spin-slow,
+  .art-spin-reverse,
+  .art-orbit,
+  .art-radar-sweep,
+  .art-pulse,
+  .art-float-1,
+  .art-float-2,
+  .art-path-flow,
+  .art-blast,
+  .contact-beacon-ring {
+    animation: none !important;
+  }
+}

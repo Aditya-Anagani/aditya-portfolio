@@ -1,5 +1,6 @@
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { Link } from "react-router-dom";
 
 import {
@@ -93,10 +94,11 @@ function JourneyCard({ item, index }) {
   return (
     <motion.article
       className="journey-card"
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 28, filter: "blur(6px)", scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
+      whileHover={{ y: -5 }}
+      transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="journey-card-header">
         <span>{item.number}</span>
@@ -122,10 +124,11 @@ function ExperienceCard({ item, index }) {
   return (
     <motion.article
       className="experience-card"
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x: 24, filter: "blur(5px)" }}
+      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: index * 0.1 }}
+      whileHover={{ x: 4 }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="experience-icon">
         <Icon size={21} />
@@ -152,6 +155,17 @@ function ExperienceCard({ item, index }) {
 }
 
 export default function AboutSection() {
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 45%"],
+  });
+  const spineScale = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   return (
     <section className="about-v2" id="about">
 
@@ -310,7 +324,12 @@ export default function AboutSection() {
           </p>
         </div>
 
-        <div className="experience-list">
+        <div className="experience-list has-spine" ref={timelineRef}>
+          <motion.span
+            className="experience-spine"
+            style={{ scaleY: spineScale }}
+            aria-hidden="true"
+          />
           {experiences.map((item, index) => (
             <ExperienceCard
               key={item.title}

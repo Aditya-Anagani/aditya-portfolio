@@ -64,7 +64,11 @@ export default function ContactSection() {
                 </div>
 
                 <div className="contact-action-card">
-                    <div className="contact-action-icon"><Send size={23} /></div>
+                    <div className="contact-beacon-wrap">
+                        <span className="contact-beacon-ring ring-one" aria-hidden="true" />
+                        <span className="contact-beacon-ring ring-two" aria-hidden="true" />
+                        <div className="contact-action-icon"><Send size={23} /></div>
+                    </div>
                     <span className="contact-card-label">START A CONVERSATION</span>
                     <h3>Let's build something together.</h3>
                     {emailReady ? (
