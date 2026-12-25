@@ -23,6 +23,20 @@ import {
   Download
 } from "lucide-react";
 
+const STACK_ITEMS = [
+  "Unity",
+  "Unreal Engine",
+  "C++",
+  "C# & .NET",
+  "Dijkstra's Algorithm",
+  "Cinemachine",
+  "Enhanced Input",
+  "Java (OOP)",
+  "Game Math & Physics",
+  "Git & Git LFS",
+  "DaVinci Resolve",
+];
+
 const focusOptions = {
   gameplay: {
     label: "GAMEPLAY DEVELOPMENT",
@@ -33,11 +47,11 @@ const focusOptions = {
   },
 
   engineering: {
-    label: "TECHNICAL EXPLORATION",
-    title: "Understanding how things work.",
+    label: "COMPUTER SCIENCE",
+    title: "Algorithms, math & clean architecture.",
     description:
-      "Exploring C++, algorithms, game architecture and solving technical challenges.",
-    tag: "ENGINEERING",
+      "C++, C#, Java, data structures, game math, physics, and engine-independent problem solving.",
+    tag: "SYSTEMS",
   },
 
   creative: {
@@ -152,9 +166,9 @@ export default function HeroExperience() {
         </h1>
 
         <p className="hero-description">
-          Hey, I'm Aditya. A Computer Science and Game
-          Development student exploring gameplay programming,
-          interactive experiences and creative technology.
+          Hey, I'm Aditya — a Computer Science &amp; Game Development student at
+          ICAT Hyderabad building gameplay systems, interactive prototypes, and
+          algorithmic projects across Unity, Unreal Engine, C++, and C#.
         </p>
 
         <div className="hero-actions">
@@ -180,14 +194,33 @@ export default function HeroExperience() {
           </Link>
         </div>
 
+        <div className="hero-marquee" aria-label="Core technologies and tools">
+          <div className="hero-marquee-track">
+            {STACK_ITEMS.map((item) => (
+              <span key={item} className="hero-marquee-pill">
+                {item}
+              </span>
+            ))}
+            {STACK_ITEMS.map((item) => (
+              <span
+                key={`dup-${item}`}
+                className="hero-marquee-pill"
+                aria-hidden="true"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <div className="hero-focus-summary">
           <div className="hero-focus-icon">
             <Sparkles size={18} />
           </div>
 
           <div>
-            <span>MY CURRENT FOCUS</span>
-            <p>Creating interactive experiences.</p>
+            <span>CURRENTLY · YEAR 2, SEM III</span>
+            <p>Balancing cross-engine gameplay prototypes with core CS fundamentals.</p>
           </div>
         </div>
       </motion.div>

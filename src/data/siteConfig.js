@@ -10,7 +10,7 @@ export const siteConfig = {
   resumeAvailable: true, // Set to true after placing public/resume.pdf in the project.
   ogImagePath: "/og-image.png",
   description:
-    "Game development student exploring gameplay programming, interactive experiences and creative technology.",
+    "B.Sc. Computer Science & Game Development student at ICAT Hyderabad building gameplay systems, interactive prototypes, and algorithmic projects across Unity, Unreal Engine, C++, and C#.",
   siteUrl: "https://aditya-portfolio-xi-nine.vercel.app",
 };
 

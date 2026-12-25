@@ -1,13 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useInView,
+  useReducedMotion,
 } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Download,
+  Mail,
 } from "lucide-react";
 import {
   BrowserRouter,
@@ -22,12 +26,15 @@ import { DeveloperTerminal } from "./components/DeveloperTerminal.jsx";
 import HeroExperience from "./components/HeroExperience.jsx";
 import SkillsShowcase from "./components/SkillsShowcase.jsx";
 import AboutSection from "./components/AboutSection.jsx";
+import FaqSection from "./components/FaqSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
+import SectionRail from "./components/SectionRail.jsx";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
 import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import { projects } from "./data/projects.js";
 import { learningProjects } from "./data/learningProjects.js";
+import { skills } from "./data/skills.js";
 import { siteConfig, isConfigured } from "./data/siteConfig.js";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
@@ -94,6 +101,7 @@ function Navbar({ onOpenTerminal }) {
 
       <div className="nav-links">
         <Link to="/#work">Work</Link>
+        <Link to="/#learning">Practice</Link>
         <Link to="/#skills">Skills</Link>
         <Link to="/#about">About</Link>
         <Link to="/#contact">Contact</Link>
@@ -118,14 +126,193 @@ function Navbar({ onOpenTerminal }) {
 }
 
 function Footer() {
+  const emailReady = isConfigured(siteConfig.email);
+  const githubReady = isConfigured(siteConfig.githubUrl);
+  const linkedinReady = isConfigured(siteConfig.linkedinUrl);
+
   return (
     <footer className="footer">
-      <Link className="logo" to="/">
-        ADITYA<span>.</span>
-      </Link>
-      <p>Designed &amp; built with curiosity. © {CURRENT_YEAR}</p>
-      <Link to="/#home">BACK TO TOP ↑</Link>
+      <div className="footer-top">
+        <div className="footer-wordmark-col">
+          <Link className="footer-wordmark" to="/">
+            ADITYA<span>.</span>
+          </Link>
+          <p className="footer-tagline">
+            Game Development &amp; Computer Science · ICAT Hyderabad (Class of 2029)
+          </p>
+        </div>
+
+        <div className="footer-columns">
+          <div className="footer-col">
+            <span>EXPLORE</span>
+            <Link to="/#work">Selected Work</Link>
+            <Link to="/#learning">Course Practice</Link>
+            <Link to="/#skills">Skills &amp; Roadmap</Link>
+            <Link to="/#about">About &amp; Education</Link>
+            <Link to="/#faq">Quick Q&amp;A</Link>
+          </div>
+
+          <div className="footer-col">
+            <span>CONNECT</span>
+            {emailReady && (
+              <a href={`mailto:${siteConfig.email}`}>
+                <Mail size={13} aria-hidden="true" /> Email
+              </a>
+            )}
+            {siteConfig.resumeAvailable && (
+              <a href={siteConfig.resumePath} download="Aditya-Resume.pdf">
+                <Download size={13} aria-hidden="true" /> Resume PDF
+              </a>
+            )}
+            {githubReady && (
+              <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">
+                GitHub <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            )}
+            {linkedinReady && (
+              <a href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                LinkedIn <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <p>Designed &amp; built with curiosity. © {CURRENT_YEAR} {siteConfig.name}</p>
+        <Link to="/#home">BACK TO TOP ↑</Link>
+      </div>
     </footer>
+  );
+}
+
+function CountUpStat({ value, startFrom = 0 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const prefersReducedMotion = useReducedMotion();
+  const [display, setDisplay] = useState(startFrom);
+
+  useEffect(() => {
+    if (!inView || prefersReducedMotion) return undefined;
+
+    const duration = 650;
+    const startTime = performance.now();
+    let frameId = 0;
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(startFrom + (value - startFrom) * eased));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [inView, prefersReducedMotion, startFrom, value]);
+
+  return <span ref={ref}>{prefersReducedMotion ? value : display}</span>;
+}
+
+function AtAGlanceStrip() {
+  const stats = [
+    {
+      value: projects.length,
+      startFrom: 0,
+      label: "Independent prototypes",
+      detail: "Unity · Unreal · Standalone C++",
+      tone: "cyan",
+    },
+    {
+      value: learningProjects.length,
+      startFrom: 0,
+      label: "Guided course builds",
+      detail: "Unreal Engine practice exercises",
+      tone: "coral",
+    },
+    {
+      value: skills.length,
+      startFrom: 0,
+      label: "Skills & CS foundations",
+      detail: "Year 1 & Sem III + projects",
+      tone: "mint",
+    },
+    {
+      value: 2029,
+      startFrom: 2020,
+      label: "Expected graduation",
+      detail: "B.Sc. CS & Game Dev · ICAT Hyd",
+      tone: "ice",
+    },
+  ];
+
+  return (
+    <section className="kpi-strip-section" aria-label="Portfolio snapshot">
+      <div className="kpi-grid">
+        {stats.map((stat) => (
+          <div className={`kpi-cell is-${stat.tone}`} key={stat.label}>
+            <strong className="kpi-value">
+              <CountUpStat value={stat.value} startFrom={stat.startFrom} />
+            </strong>
+            <span className="kpi-label">{stat.label}</span>
+            <span className="kpi-detail">{stat.detail}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FeaturedProjectSpotlight({ project }) {
+  return (
+    <motion.article
+      className="spotlight-card"
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25 }}
+    >
+      <Link
+        to={`/projects/${project.slug}`}
+        className="spotlight-link"
+        aria-label={`Explore featured project ${project.title}`}
+      >
+        <div className={`spotlight-cover ${project.coverClass || ""}`}>
+          <span className="spotlight-pill">FEATURED · {project.number}</span>
+          <span className="cover-symbol">{project.symbol || "◈"}</span>
+          <span className="cover-category">{project.category}</span>
+        </div>
+
+        <div className="spotlight-body">
+          <div className="spotlight-meta-row">
+            <span className="spotlight-engine">{project.engine}</span>
+            <span className="spotlight-status">{project.status}</span>
+          </div>
+
+          <h3>{project.title}</h3>
+          <p className="spotlight-summary">{project.summary}</p>
+
+          <ul className="spotlight-highlights">
+            {(project.technicalFocus || []).slice(0, 3).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <div className="technology-list">
+            {(project.technologies || []).map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
+          </div>
+
+          <div className="spotlight-cta">
+            EXPLORE FEATURED PROJECT
+            <ArrowRight size={15} aria-hidden="true" />
+          </div>
+        </div>
+      </Link>
+    </motion.article>
   );
 }
 
@@ -191,6 +378,15 @@ function Projects() {
       ? projects
       : projects.filter((project) => project.category === activeFilter);
 
+  const featuredProject =
+    activeFilter === "All"
+      ? projects.find((project) => project.slug === "unity-rpg") || null
+      : null;
+
+  const gridProjects = featuredProject
+    ? filteredProjects.filter((project) => project.slug !== featuredProject.slug)
+    : filteredProjects;
+
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="section-heading">
@@ -201,8 +397,8 @@ function Projects() {
           </h2>
         </div>
         <p className="section-note">
-          Games, experiments and technical explorations. Each project has a
-          story behind it.
+          Independent games, gameplay prototypes, and algorithmic projects —
+          each with a clear engineering focus.
         </p>
       </div>
 
@@ -220,9 +416,14 @@ function Projects() {
         ))}
       </div>
 
-      <motion.div layout className="project-grid">
+      {featuredProject && <FeaturedProjectSpotlight project={featuredProject} />}
+
+      <motion.div
+        layout
+        className={`project-grid ${featuredProject ? "is-paired-grid" : ""}`}
+      >
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => (
+          {gridProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </AnimatePresence>
@@ -240,7 +441,7 @@ function LearningSection() {
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow">GUIDED COURSEWORK</p>
+          <p className="eyebrow">GUIDED UNREAL ENGINE COURSEWORK</p>
           <h2 id="learning-title">
             Learning through <span>practice.</span>
           </h2>
@@ -286,18 +487,21 @@ function HomePage({ onOpenTerminal }) {
       <a href="#main-content" className="skip-link">Skip to content</a>
       <PageMeta
         title="Aditya | Game Developer & Creative Technologist"
-        description="Explore Aditya's portfolio of game development, Unity, Unreal Engine, C++ programming, gameplay systems and creative projects."
+        description="B.Sc. Computer Science & Game Development student at ICAT Hyderabad building gameplay systems, prototypes, and algorithms across Unity, Unreal Engine, C++, and C#."
         path="/"
         structuredData={personSchema}
       />
       <Navbar onOpenTerminal={onOpenTerminal} />
+      <SectionRail />
 
       <main id="main-content" tabIndex={-1}>
         <HeroExperience />
         <Projects />
+        <AtAGlanceStrip />
         <LearningSection />
         <SkillsShowcase />
         <AboutSection />
+        <FaqSection />
         <ContactSection />
       </main>
 
@@ -347,9 +551,17 @@ function ProjectDetails({
   focusEyebrow = "TECHNICAL FOCUS",
 }) {
   const { slug } = useParams();
-  const project = items.find((item) => item.slug === slug);
+  const currentIndex = items.findIndex((item) => item.slug === slug);
+  const project = currentIndex >= 0 ? items[currentIndex] : null;
 
   if (!project) return <ProjectNotFound onOpenTerminal={onOpenTerminal} />;
+
+  const previousItem =
+    items.length > 1
+      ? items[(currentIndex - 1 + items.length) % items.length]
+      : null;
+  const nextItem =
+    items.length > 1 ? items[(currentIndex + 1) % items.length] : null;
 
   const projectSchema = {
     "@context": "https://schema.org",
@@ -442,6 +654,35 @@ function ProjectDetails({
 
         <ProjectGallery project={project} />
         <ProjectDownloads project={project} />
+
+        {(previousItem || nextItem) && (
+          <nav className="detail-pagination" aria-label="Browse entries">
+            {previousItem && (
+              <Link
+                to={`${basePath}/${previousItem.slug}`}
+                className="detail-page-link"
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+                <div>
+                  <span>PREVIOUS</span>
+                  <strong>{previousItem.title}</strong>
+                </div>
+              </Link>
+            )}
+            {nextItem && (
+              <Link
+                to={`${basePath}/${nextItem.slug}`}
+                className="detail-page-link is-next"
+              >
+                <div>
+                  <span>NEXT</span>
+                  <strong>{nextItem.title}</strong>
+                </div>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
+          </nav>
+        )}
       </main>
 
       <Footer />

@@ -17,48 +17,48 @@ const journey = [
   {
     number: "01",
     icon: Code2,
-    title: "Programming foundations",
+    title: "Computer science foundations",
     description:
-      "Exploring computer science, programming fundamentals, C++, C# and problem-solving through practical projects.",
-    tags: ["C++", "C#", "Algorithms"],
+      "Core coursework in C++, data structures, C#/.NET, OOP with Java, operating systems, DBMS, and math & physics for games.",
+    tags: ["C++", "C#", "Java", "Data Structures"],
   },
   {
     number: "02",
     icon: Gamepad2,
-    title: "Game development",
+    title: "Cross-engine game dev",
     description:
-      "Experimenting with Unity and Unreal Engine, building character controllers, camera systems and gameplay mechanics.",
+      "Building playable prototypes in both Unity and Unreal Engine — player controllers, camera framing, input mapping, and animation.",
     tags: ["Unity", "Unreal Engine", "Gameplay"],
   },
   {
     number: "03",
     icon: Terminal,
-    title: "Systems & experimentation",
+    title: "Systems & algorithms",
     description:
-      "Exploring gameplay architecture, animation workflows, input systems and algorithms through independent development.",
-    tags: ["Game Systems", "Animation", "Pathfinding"],
+      "Applying graph algorithms like Dijkstra's shortest path, state transitions, and level-design principles to real gameplay problems.",
+    tags: ["Pathfinding", "Game Feel", "Level Design"],
   },
   {
     number: "04",
     icon: Sparkles,
-    title: "Creative exploration",
+    title: "Creative technology",
     description:
-      "Combining technical development with visual storytelling, video editing and creative collaboration.",
-    tags: ["DaVinci Resolve", "Editing", "Creative Work"],
+      "Pairing engineering with pacing, visual storytelling, event collaboration, and DaVinci Resolve video editing for trailers and reels.",
+    tags: ["DaVinci Resolve", "Editing", "Storytelling"],
   },
 ];
 
 const experiences = [
   {
     icon: Gamepad2,
-    label: "PERSONAL DEVELOPMENT",
-    title: "Independent Game Development",
+    label: "INDEPENDENT PROJECTS",
+    title: "Game Development & Prototyping",
     description:
-      "Developing personal game projects using Unity, Unreal Engine and C++. Exploring gameplay mechanics, character movement, camera systems and algorithms.",
+      "Designing and programming personal prototypes across Unity, Unreal Engine, and standalone C++ — focused on movement feel, camera behavior, and algorithmic logic.",
     highlights: [
-      "Unity third-person RPG",
-      "Unreal Engine Action RPG",
-      "Math Maze Escape",
+      "Unity Third-Person RPG",
+      "Unreal Action RPG",
+      "Math Maze Escape (C++)",
     ],
   },
   {
@@ -66,23 +66,23 @@ const experiences = [
     label: "EVENT VOLUNTEERING",
     title: "Anime India Expo",
     description:
-      "Volunteer involvement in event and booth activities, alongside creative exploration related to the event's visual identity.",
+      "Supported event operations and booth activities while collaborating around visual identity and audience-facing creative work.",
     highlights: [
-      "Event participation",
-      "Booth-related activities",
-      "Creative collaboration",
+      "Booth coordination",
+      "Team collaboration",
+      "Event visual identity",
     ],
   },
   {
     icon: Clapperboard,
-    label: "CREATIVE PROJECTS",
+    label: "CREATIVE WORK",
     title: "Video Editing & Visual Storytelling",
     description:
-      "Working with DaVinci Resolve to develop editing, pacing and colour-grading skills through video and event footage.",
+      "Using DaVinci Resolve for editing, pacing, and color grading across event footage and short-form video projects.",
     highlights: [
       "DaVinci Resolve",
-      "Short-form video editing",
-      "Colour grading",
+      "Short-form editing",
+      "Color grading",
     ],
   },
 ];
@@ -175,25 +175,21 @@ export default function AboutSection() {
           </h2>
 
           <p className="about-lead">
-            I'm Aditya, a Computer Science and Game
-            Development student with an interest in
-            building interactive experiences.
+            I&rsquo;m Aditya, a Computer Science and Game Development student
+            at ICAT Design &amp; Media College, Hyderabad.
           </p>
 
           <p className="about-body">
-            I enjoy understanding how things work,
-            experimenting with different technologies
-            and turning ideas into functional projects.
-            My interests span gameplay programming,
-            game systems, algorithms and creative
-            technology.
+            My work bridges software engineering and interactive design —
+            from standalone C++ pathfinding and data structures to 3D
+            gameplay prototypes in Unity and Unreal Engine.
           </p>
 
           <p className="about-body">
-            I'm currently focused on improving my
-            development skills through hands-on projects
-            and exploring opportunities to learn,
-            collaborate and contribute.
+            I enjoy understanding how game systems work beneath the surface
+            and turning technical concepts into responsive, playable
+            experiences. Right now I&rsquo;m strengthening my fundamentals
+            through coursework, independent builds, and collaboration.
           </p>
 
           <div className="about-intro-links">
@@ -235,20 +231,23 @@ export default function AboutSection() {
             </h4>
 
             <p className="education-college">
-              ICAT Design & Media
+              ICAT Design &amp; Media College, Hyderabad
+            </p>
+            <p className="education-affiliation">
+              Affiliated with JNAFA University · 4-Year Program
             </p>
 
             <div className="education-divider" />
 
             <div className="education-meta">
               <div>
-                <span>GRADUATION</span>
-                <strong>2029</strong>
+                <span>TIMELINE</span>
+                <strong>2025 – 2029</strong>
               </div>
 
               <div>
-                <span>FIELD</span>
-                <strong>Game Development</strong>
+                <span>CURRENT STAGE</span>
+                <strong>Year 2 · Sem III</strong>
               </div>
             </div>
           </div>

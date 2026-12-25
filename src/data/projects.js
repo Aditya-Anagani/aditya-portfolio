@@ -10,12 +10,12 @@ export const projects = [
     symbol: "◈",
 
     summary:
-      "A third-person RPG prototype exploring character movement, camera controls and interactive gameplay.",
+      "A third-person RPG prototype in Unity exploring responsive locomotion, lock-on camera behavior, and animation-driven gameplay.",
 
     description:
-      "A personal game development project focused on building a responsive third-person character controller and experimenting with different gameplay systems.",
+      "An independent Unity (C#) prototype focused on building a cohesive third-person character controller from the ground up — balancing player input responsiveness, Cinemachine camera framing, and clean animation state transitions.",
 
-    engine: "Unity",
+    engine: "Unity (C#)",
 
     technologies: [
       "Unity",
@@ -25,10 +25,10 @@ export const projects = [
     ],
 
     technicalFocus: [
-      "Third-person character movement",
-      "Camera control and hard lock-on",
-      "Dodge and jump animation systems",
-      "Animation and movement integration"
+      "Camera-relative third-person movement",
+      "Cinemachine camera framing and hard lock-on",
+      "Dodge, jump, and locomotion state transitions",
+      "Modular Input System action integration"
     ],
 
     build: {
@@ -52,12 +52,12 @@ export const projects = [
     symbol: "✳",
 
     summary:
-      "An action RPG prototype focused on gameplay programming, character movement and animation systems.",
+      "An action RPG prototype built with Unreal Engine C++ and Blueprints, focused on movement feel, Enhanced Input, and montage workflows.",
 
     description:
-      "A project exploring Unreal Engine gameplay development using C++, Enhanced Input and animation-driven character mechanics.",
+      "An independent Unreal Engine prototype combining C++ gameplay architecture with Blueprint iteration to explore sprinting, directional dodging, animation retargeting, and combat-ready locomotion foundations.",
 
-    engine: "Unreal Engine",
+    engine: "Unreal Engine (C++ / BP)",
 
     technologies: [
       "Unreal Engine",
@@ -67,11 +67,10 @@ export const projects = [
     ],
 
     technicalFocus: [
-      "Character movement and sprinting",
-      "Enhanced Input integration",
-      "Directional dodge animations",
-      "Animation montage workflows",
-      "Character animation retargeting"
+      "C++ character movement and sprinting states",
+      "Enhanced Input mapping and action callbacks",
+      "Directional dodge timing and montage triggers",
+      "Animation retargeting and blend integration"
     ],
 
     build: {
@@ -95,12 +94,12 @@ export const projects = [
     symbol: "▦",
 
     summary:
-      "A C++ maze game exploring pathfinding and algorithmic problem-solving.",
+      "A standalone C++ maze game built around graph pathfinding and shortest-path navigation using Dijkstra's algorithm.",
 
     description:
-      "An educational game development project built around maze navigation and shortest-path exploration using Dijkstra's algorithm.",
+      "A computer science and game development prototype applying data structures and Dijkstra's shortest-path algorithm to drive interactive maze logic without relying on a commercial game engine.",
 
-    engine: "C++",
+    engine: "C++ (Standalone)",
 
     technologies: [
       "C++",
@@ -109,10 +108,10 @@ export const projects = [
     ],
 
     technicalFocus: [
-      "Dijkstra shortest-path algorithm",
-      "Maze navigation logic",
-      "C++ game logic",
-      "Algorithmic problem-solving"
+      "Dijkstra shortest-path solver implementation",
+      "Grid representation and maze navigation rules",
+      "Standalone C++ game loop and state logic",
+      "Algorithmic problem-solving without an engine"
     ],
 
     build: {

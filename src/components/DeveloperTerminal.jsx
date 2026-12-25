@@ -9,7 +9,9 @@ const commandList = [
   "help",
   "about",
   "projects",
+  "practice",
   "skills",
+  "roadmap",
   "contact",
   "resume",
   "home",
@@ -144,10 +146,12 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
         addResponse(
           "AVAILABLE COMMANDS\n\n" +
             "about     — Learn about Aditya\n" +
-            "projects  — Explore my projects\n" +
-            "skills    — Explore my technologies\n" +
+            "projects  — Jump to independent projects\n" +
+            "practice  — Jump to guided course prototypes\n" +
+            "skills    — Current skills & CS foundations\n" +
+            "roadmap   — Upcoming Sem IV–VIII modules\n" +
             "contact   — Get in touch\n" +
-            "resume    — Resume information\n" +
+            "resume    — Download resume PDF\n" +
             "home      — Return to homepage\n" +
             "clear     — Clear terminal"
         );
@@ -155,26 +159,48 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
 
       case "about":
         addResponse(
-          "I'm Aditya, a B.Sc. (Hons) Computer Science and Game Development student.\n\n" +
-            "I'm interested in game development, gameplay programming, interactive experiences and creative technology."
+          "Aditya — B.Sc. (Hons) Computer Science & Game Development\n" +
+            "ICAT Design & Media College, Hyderabad (JNAFA University)\n" +
+            "Current Stage: Year 2 · Semester III (Graduating 2029)\n\n" +
+            "Building gameplay systems, interactive prototypes, and algorithmic projects across Unity, Unreal Engine, C++, and C#."
         );
         break;
 
       case "projects":
-        addResponse("Opening selected projects...");
+        addResponse("Opening independent projects...");
         onClose();
         navigate("/#work");
         break;
 
+      case "practice":
+        addResponse("Opening guided coursework prototypes...");
+        onClose();
+        navigate("/#learning");
+        break;
+
       case "skills":
         addResponse(
-          "TECHNOLOGIES I'VE EXPLORED\n\n" +
-            "Languages: C++, C#\n" +
-            "Game engines: Unity, Unreal Engine\n" +
-            "Gameplay: Enhanced Input, Cinemachine\n" +
-            "Tools: Git, DaVinci Resolve\n\n" +
-            "I'm continually learning and expanding my toolkit."
+          "CURRENT TOOLKIT (PROJECTS + YEAR 1 & SEM III)\n\n" +
+            "Engines:       Unity, Unreal Engine\n" +
+            "Languages:     C++, C# (.NET), Java (OOP)\n" +
+            "CS & Math:     Data Structures, Dijkstra, Game Math & Physics, OS, DBMS\n" +
+            "Gameplay:      Movement, Cinemachine, Enhanced Input, Animation, Level Design\n" +
+            "Tools:         Git / Git LFS, DaVinci Resolve\n\n" +
+            "Type 'roadmap' to see upcoming Sem IV–VIII modules."
         );
+        break;
+
+      case "roadmap":
+      case "learning":
+        addResponse(
+          "UPCOMING DEGREE ROADMAP (ICAT HYDERABAD)\n\n" +
+            "Year 2 · Sem IV:   Unity Advanced, Python, Data Comms, Game World Design\n" +
+            "Year 3 · Sem V–VI: Graphics, Algorithms, Unreal SDK, Game AI, AR/VR, Internship\n" +
+            "Year 4 · Sem VII+: QA, Game Psychology, Capstone Project, Thesis, Post-Mortem\n\n" +
+            "Navigating to roadmap..."
+        );
+        onClose();
+        navigate("/#roadmap");
         break;
 
       case "contact":
@@ -231,6 +257,19 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
   };
 
   const handleInputKeyDown = (event) => {
+    if (event.key === "Tab") {
+      const trimmed = input.trim().toLowerCase();
+      if (!trimmed) return;
+      const match = commandList.find(
+        (cmd) => cmd.startsWith(trimmed) && cmd !== trimmed
+      );
+      if (match) {
+        event.preventDefault();
+        setInput(match);
+      }
+      return;
+    }
+
     if (event.key === "Enter") {
       event.preventDefault();
       runCommand();

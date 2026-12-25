@@ -42,8 +42,9 @@ export default function ContactSection() {
                         <span>interesting in mind?</span>
                     </h2>
                     <p>
-                        I'm interested in game development internships, collaborations and
-                        opportunities to work with creative and technical teams.
+                        I&rsquo;m open to game development and gameplay programming
+                        internships, game jams, and collaborations across Unity,
+                        Unreal Engine, C++, and C#.
                     </p>
                 </div>
 
