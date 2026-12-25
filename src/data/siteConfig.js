@@ -9,6 +9,12 @@ export const siteConfig = {
   resumePath: "/resume.pdf",
   resumeAvailable: true, // Set to true after placing public/resume.pdf in the project.
   ogImagePath: "/og-image.png",
+  bgMusicUrl: "/audio/bg-music.mp3",
+  musicCredit: {
+    title: "miffy cafe",
+    artist: "sakuracloud",
+    url: "https://ncs.io/miffycafe",
+  },
   description:
     "B.Sc. Computer Science & Game Development student at ICAT Hyderabad building gameplay systems, interactive prototypes, and algorithmic projects across Unity, Unreal Engine, C++, and C#.",
   siteUrl: "https://aditya-portfolio-xi-nine.vercel.app",

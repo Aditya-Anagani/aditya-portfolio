@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Gamepad2, RotateCcw, Trophy, X } from "lucide-react";
+import { sfx } from "../utils/soundFx.js";
 
 const GAME_DURATION = 20;
 const STORAGE_KEY = "aditya_arcade_high_score";
@@ -29,6 +30,7 @@ export default function ArcadeMiniGame({ open, onClose }) {
   });
 
   const startGame = useCallback(() => {
+    sfx.open();
     setScore(0);
     setCombo(0);
     setTimeLeft(GAME_DURATION);
@@ -65,7 +67,10 @@ export default function ArcadeMiniGame({ open, onClose }) {
     if (phase === "done" && score > 0) {
       try {
         const stored = Number(localStorage.getItem(STORAGE_KEY) || 0);
-        if (score > stored) localStorage.setItem(STORAGE_KEY, String(score));
+        if (score > stored) {
+          localStorage.setItem(STORAGE_KEY, String(score));
+          sfx.success();
+        }
       } catch {
         // Ignore storage errors in restricted contexts
       }
@@ -76,6 +81,8 @@ export default function ArcadeMiniGame({ open, onClose }) {
     event.stopPropagation();
     if (phase !== "playing") return;
     const points = target.kind === "bonus" ? 3 : 1;
+    if (target.kind === "bonus") sfx.bonus();
+    else sfx.hit();
     const nextScore = score + points + Math.floor(combo / 4);
     setCombo((c) => c + 1);
     setScore(nextScore);
@@ -84,7 +91,10 @@ export default function ArcadeMiniGame({ open, onClose }) {
   };
 
   const missClick = () => {
-    if (phase === "playing") setCombo(0);
+    if (phase === "playing") {
+      sfx.miss();
+      setCombo(0);
+    }
   };
 
   return (

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { sfx } from "../utils/soundFx.js";
 
 const SECTIONS = [
   { id: "home", label: "Home" },
@@ -13,9 +15,12 @@ const SECTIONS = [
 ];
 
 export default function SectionRail() {
+  const { pathname } = useLocation();
   const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
+    if (pathname !== "/") return undefined;
+
     const updateActive = () => {
       const marker = window.scrollY + window.innerHeight * 0.34;
       let current = "home";
@@ -40,11 +45,15 @@ export default function SectionRail() {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, []);
+  }, [pathname]);
+
+  if (pathname !== "/") return null;
 
   const isLightBand = activeId === "home";
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id, event) => {
+    sfx.step();
+    event?.currentTarget?.blur?.();
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -63,7 +72,7 @@ export default function SectionRail() {
             key={section.id}
             type="button"
             className={`rail-item ${isActive ? "is-active" : ""}`}
-            onClick={() => scrollToSection(section.id)}
+            onClick={(event) => scrollToSection(section.id, event)}
             aria-label={`Jump to ${section.label}`}
             aria-current={isActive ? "true" : undefined}
           >

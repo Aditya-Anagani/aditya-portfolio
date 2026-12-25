@@ -11,6 +11,7 @@ import {
     Check
 } from "lucide-react";
 import { siteConfig, isConfigured } from "../data/siteConfig.js";
+import { sfx } from "../utils/soundFx.js";
 
 export default function ContactSection() {
     const [copied, setCopied] = useState(false);
@@ -21,6 +22,7 @@ export default function ContactSection() {
         if (!emailReady) return;
         try {
             await navigator.clipboard.writeText(siteConfig.email);
+            sfx.success();
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch {

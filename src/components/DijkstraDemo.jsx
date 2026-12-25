@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Play, RotateCcw, Shuffle, Trash2 } from "lucide-react";
+import { sfx } from "../utils/soundFx.js";
 
 const ROWS = 8;
 const COLS = 18;
@@ -112,6 +113,7 @@ export default function DijkstraDemo({ embedded = false }) {
   const toggleWall = (r, c, forceMode) => {
     if (running || isEndpoint(r, c)) return;
     const k = keyOf(r, c);
+    sfx.wall();
     setWalls((prev) => {
       const next = new Set(prev);
       const shouldAdd = forceMode ?? !next.has(k);
@@ -128,6 +130,7 @@ export default function DijkstraDemo({ embedded = false }) {
   };
 
   const handleRun = () => {
+    sfx.click();
     resetTrace();
     const { visitedOrder, path } = runDijkstra(walls);
     setRunning(true);
@@ -165,6 +168,7 @@ export default function DijkstraDemo({ embedded = false }) {
         setStats({ visited: visitedOrder.length, path: index + 1 });
         if (index === path.length - 1) {
           setRunning(false);
+          sfx.success();
           setStatus(`Shortest path found in ${path.length - 1} steps!`);
         }
       }, afterVisitDelay + index * 28);
@@ -173,6 +177,7 @@ export default function DijkstraDemo({ embedded = false }) {
   };
 
   const handleRandomMaze = () => {
+    sfx.toggle();
     resetTrace();
     const next = new Set();
     for (let r = 0; r < ROWS; r += 1) {
@@ -186,6 +191,7 @@ export default function DijkstraDemo({ embedded = false }) {
   };
 
   const handleClear = () => {
+    sfx.close();
     resetTrace();
     setWalls(new Set());
     setStatus("Cleared — click/drag cells to draw walls.");

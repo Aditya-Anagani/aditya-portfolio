@@ -6239,3 +6239,37 @@ div[id="roadmap"] {
     animation: none !important;
   }
 }
+
+/* HUD Music Volume Slider & Credit */
+.hud-volume-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9ab9d7;
+}
+
+.hud-volume-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.hud-volume-row strong {
+  text-align: right;
+  font-size: 10px;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.footer-music-credit {
+  color: var(--accent);
+  letter-spacing: 0.2px;
+}
+
+.footer-music-credit:hover {
+  color: var(--coral);
+}

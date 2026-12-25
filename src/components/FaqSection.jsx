@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
+import { sfx } from "../utils/soundFx.js";
 
 const FAQ_ITEMS = [
   {
@@ -58,7 +59,11 @@ export default function FaqSection() {
                 <button
                   type="button"
                   className="faq-trigger"
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
+                  onClick={() => {
+                    if (isOpen) sfx.close();
+                    else sfx.open();
+                    setOpenId(isOpen ? null : item.id);
+                  }}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                 >

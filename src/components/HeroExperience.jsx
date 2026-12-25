@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import HeroParticles from "./HeroParticles.jsx";
 import MagneticButton from "./MagneticButton.jsx";
+import { sfx } from "../utils/soundFx.js";
 
 const STACK_ITEMS = [
   "Unity",
@@ -327,7 +328,10 @@ export default function HeroExperience() {
             <motion.button
               type="button"
               className="hero-object"
-              onClick={() => setPulseCount((c) => c + 1)}
+              onClick={() => {
+                sfx.pulse();
+                setPulseCount((c) => c + 1);
+              }}
               aria-label="Trigger pulse on AD core emblem"
               whileTap={prefersReducedMotion ? {} : { scale: 0.93 }}
               animate={
@@ -367,7 +371,10 @@ export default function HeroExperience() {
             <motion.button
               type="button"
               className={`hero-floating-card floating-card-one ${activeFocus === "engineering" ? "is-selected" : ""}`}
-              onClick={() => setActiveFocus("engineering")}
+              onClick={() => {
+                sfx.toggle();
+                setActiveFocus("engineering");
+              }}
               aria-label="Focus on Computer Science"
               animate={
                 prefersReducedMotion
@@ -387,7 +394,10 @@ export default function HeroExperience() {
             <motion.button
               type="button"
               className={`hero-floating-card floating-card-two ${activeFocus === "gameplay" ? "is-selected" : ""}`}
-              onClick={() => setActiveFocus("gameplay")}
+              onClick={() => {
+                sfx.toggle();
+                setActiveFocus("gameplay");
+              }}
               aria-label="Focus on Gameplay Development"
               animate={
                 prefersReducedMotion
@@ -407,7 +417,10 @@ export default function HeroExperience() {
             <motion.button
               type="button"
               className={`hero-floating-card floating-card-three ${activeFocus === "creative" ? "is-selected" : ""}`}
-              onClick={() => setActiveFocus("creative")}
+              onClick={() => {
+                sfx.toggle();
+                setActiveFocus("creative");
+              }}
               aria-label="Focus on Creative Technology"
               animate={
                 prefersReducedMotion
@@ -452,7 +465,10 @@ export default function HeroExperience() {
                   ? "hero-focus-option active"
                   : "hero-focus-option"
               }
-              onClick={() => setActiveFocus(key)}
+              onClick={() => {
+                sfx.toggle();
+                setActiveFocus(key);
+              }}
               aria-pressed={activeFocus === key}
             >
               <span>{item.label}</span>

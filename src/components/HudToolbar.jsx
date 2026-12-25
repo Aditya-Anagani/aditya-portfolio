@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Box, SlidersHorizontal, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import {
+  Box,
+  Music,
+  SlidersHorizontal,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import { sfx } from "../utils/soundFx.js";
 
 const SPARK_PRESETS = [
@@ -18,6 +26,10 @@ export default function HudToolbar({
   onChangeSpark,
   soundEnabled,
   onToggleSound,
+  musicEnabled,
+  onToggleMusic,
+  musicVolume,
+  onChangeMusicVolume,
 }) {
   const [open, setOpen] = useState(false);
 
@@ -53,7 +65,7 @@ export default function HudToolbar({
               type="button"
               className={`hud-row-btn ${grid3d ? "is-on" : ""}`}
               onClick={() => {
-                if (soundEnabled) sfx.click();
+                sfx.click();
                 onToggleGrid3d();
               }}
               aria-pressed={grid3d}
@@ -67,7 +79,7 @@ export default function HudToolbar({
               type="button"
               className={`hud-row-btn ${!calmMode ? "is-on" : ""}`}
               onClick={() => {
-                if (soundEnabled) sfx.click();
+                sfx.click();
                 onToggleCalmMode();
               }}
               aria-pressed={!calmMode}
@@ -81,8 +93,8 @@ export default function HudToolbar({
               type="button"
               className={`hud-row-btn ${soundEnabled ? "is-on" : ""}`}
               onClick={() => {
+                if (!soundEnabled) sfx.open(true);
                 onToggleSound();
-                if (!soundEnabled) sfx.open();
               }}
               aria-pressed={soundEnabled}
             >
@@ -90,6 +102,34 @@ export default function HudToolbar({
               <span>UI Sound FX</span>
               <strong>{soundEnabled ? "ON" : "OFF"}</strong>
             </button>
+
+            <button
+              type="button"
+              className={`hud-row-btn ${musicEnabled ? "is-on" : ""}`}
+              onClick={() => {
+                sfx.toggle();
+                onToggleMusic();
+              }}
+              aria-pressed={musicEnabled}
+            >
+              <Music size={14} aria-hidden="true" />
+              <span>Ambient Music</span>
+              <strong>{musicEnabled ? "ON" : "OFF"}</strong>
+            </button>
+
+            <label className="hud-volume-row">
+              <span>Volume</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value={Math.round(musicVolume * 100)}
+                onChange={(event) => onChangeMusicVolume(Number(event.target.value) / 100)}
+                aria-label="Music volume"
+              />
+              <strong>{Math.round(musicVolume * 100)}%</strong>
+            </label>
 
             <div className="hud-spark-row">
               <span>Accent Spark</span>
@@ -101,7 +141,7 @@ export default function HudToolbar({
                     className={`hud-spark-dot ${sparkId === preset.id ? "is-active" : ""}`}
                     style={{ background: preset.color }}
                     onClick={() => {
-                      if (soundEnabled) sfx.toggle();
+                      sfx.toggle();
                       onChangeSpark(preset);
                     }}
                     aria-label={`Set accent spark to ${preset.label}`}

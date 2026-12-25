@@ -7,6 +7,7 @@ import {
   skillCategories,
   learningRoadmap,
 } from "../data/skills.js";
+import { sfx } from "../utils/soundFx.js";
 
 const SKILL_LINKS = {
   unity: [{ label: "Third-Person RPG", to: "/projects/unity-rpg" }],
@@ -41,6 +42,7 @@ export default function SkillsShowcase() {
       : skills.filter((skill) => skill.category === activeCategory);
 
   const handleCategoryChange = (category) => {
+    sfx.toggle();
     setActiveCategory(category);
     setExpandedSkill(null);
   };
@@ -112,9 +114,11 @@ export default function SkillsShowcase() {
                 <button
                   type="button"
                   className="skill-card-trigger"
-                  onClick={() =>
-                    setExpandedSkill(isExpanded ? null : skill.id)
-                  }
+                  onClick={() => {
+                    if (isExpanded) sfx.close();
+                    else sfx.open();
+                    setExpandedSkill(isExpanded ? null : skill.id);
+                  }}
                   aria-expanded={isExpanded}
                   aria-controls={`skill-detail-${skill.id}`}
                 >
@@ -236,7 +240,10 @@ export default function SkillsShowcase() {
                 key={phase.period}
                 type="button"
                 className={`roadmap-card ${isSelected ? "is-selected" : ""}`}
-                onClick={() => setActivePhase(index)}
+                onClick={() => {
+                  sfx.step();
+                  setActivePhase(index);
+                }}
                 aria-pressed={isSelected}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

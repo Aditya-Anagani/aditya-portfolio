@@ -39,7 +39,7 @@ import ProjectQuickPeek from "./components/ProjectQuickPeek.jsx";
 import MagneticButton from "./components/MagneticButton.jsx";
 import { BlurReveal, ScrollRibbon } from "./components/ScrollReveal.jsx";
 import ProjectArt from "./components/ProjectArt.jsx";
-import { sfx } from "./utils/soundFx.js";
+import { bgm, setSfxEnabled, sfx, unlockAudio } from "./utils/soundFx.js";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
 
 const ArcadeMiniGame = lazy(() => import("./components/ArcadeMiniGame.jsx"));
@@ -67,11 +67,14 @@ function InteractionLayer() {
 
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
+    const ro = new ResizeObserver(updateProgress);
+    ro.observe(document.documentElement);
     updateProgress();
 
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
+      ro.disconnect();
     };
   }, []);
 
@@ -194,7 +197,22 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>Designed &amp; built with curiosity. © {CURRENT_YEAR} {siteConfig.name}</p>
+        <p>
+          Designed &amp; built with curiosity. © {CURRENT_YEAR} {siteConfig.name}
+          {siteConfig.musicCredit && (
+            <>
+              {" · Music: "}
+              <a
+                href={siteConfig.musicCredit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-music-credit"
+              >
+                {siteConfig.musicCredit.artist} — {siteConfig.musicCredit.title}
+              </a>
+            </>
+          )}
+        </p>
         <Link to="/#home">BACK TO TOP ↑</Link>
       </div>
     </footer>
@@ -547,7 +565,6 @@ function HomePage({ onOpenTerminal, onQuickPeek }) {
         structuredData={personSchema}
       />
       <Navbar onOpenTerminal={onOpenTerminal} />
-      <SectionRail />
 
       <main id="main-content" tabIndex={-1}>
         <HeroExperience />
@@ -849,6 +866,7 @@ function AppRoutes({ onOpenTerminal, onQuickPeek }) {
     <>
       <InteractionLayer />
       <ScrollToHash />
+      <SectionRail />
       <AnimatedRoutes onOpenTerminal={onOpenTerminal} onQuickPeek={onQuickPeek} />
     </>
   );
@@ -860,16 +878,80 @@ export default function App() {
   const [quickPeek, setQuickPeek] = useState(null);
   const [grid3d, setGrid3d] = useState(true);
   const [calmMode, setCalmMode] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [musicEnabled, setMusicEnabled] = useState(true);
+  const [musicVolume, setMusicVolume] = useState(0.22);
   const [sparkId, setSparkId] = useState("coral");
+  const musicEnabledRef = useRef(musicEnabled);
+
+  useEffect(() => {
+    bgm.configure(siteConfig.bgMusicUrl);
+  }, []);
+
+  useEffect(() => {
+    bgm.setVolume(musicVolume);
+  }, [musicVolume]);
+
+  useEffect(() => {
+    setSfxEnabled(soundEnabled);
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    musicEnabledRef.current = musicEnabled;
+  }, [musicEnabled]);
+
+  // Unlock Web Audio & start ambient music cleanly on the first user gesture
+  useEffect(() => {
+    const unlock = () => {
+      unlockAudio();
+      if (musicEnabledRef.current) bgm.start();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+
+    const handleHover = (event) => {
+      if (event.pointerType === "touch") return;
+      const target = event.target?.closest?.("a, button");
+      if (target) sfx.hover();
+    };
+
+    window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("keydown", unlock);
+    window.addEventListener("pointerover", handleHover, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+      window.removeEventListener("pointerover", handleHover);
+    };
+  }, []);
+
+  // Fade music smoothly when toggled or when tab visibility changes
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.hidden) bgm.stop();
+      else if (musicEnabled) bgm.start();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, [musicEnabled]);
+
+  const handleToggleMusic = () => {
+    setMusicEnabled((prev) => {
+      const next = !prev;
+      if (next) bgm.start();
+      else bgm.stop();
+      return next;
+    });
+  };
 
   const handleOpenQuickPeek = (item, basePath) => {
-    if (soundEnabled) sfx.open();
+    sfx.open();
     setQuickPeek({ item, basePath });
   };
 
   const handleCloseQuickPeek = () => {
-    if (soundEnabled) sfx.close();
+    sfx.close();
     setQuickPeek(null);
   };
 
@@ -885,7 +967,7 @@ export default function App() {
       <BrowserRouter>
         <AppRoutes
           onOpenTerminal={() => {
-            if (soundEnabled) sfx.open();
+            sfx.open();
             setTerminalOpen(true);
           }}
           onQuickPeek={handleOpenQuickPeek}
@@ -894,11 +976,11 @@ export default function App() {
           open={terminalOpen}
           onOpen={() => setTerminalOpen(true)}
           onClose={() => {
-            if (soundEnabled) sfx.close();
+            sfx.close();
             setTerminalOpen(false);
           }}
           onOpenGame={() => {
-            if (soundEnabled) sfx.open();
+            sfx.open();
             setArcadeOpen(true);
           }}
         />
@@ -911,7 +993,7 @@ export default function App() {
           <ArcadeMiniGame
             open={arcadeOpen}
             onClose={() => {
-              if (soundEnabled) sfx.close();
+              sfx.close();
               setArcadeOpen(false);
             }}
           />
@@ -925,6 +1007,10 @@ export default function App() {
           onChangeSpark={handleChangeSpark}
           soundEnabled={soundEnabled}
           onToggleSound={() => setSoundEnabled((v) => !v)}
+          musicEnabled={musicEnabled}
+          onToggleMusic={handleToggleMusic}
+          musicVolume={musicVolume}
+          onChangeMusicVolume={setMusicVolume}
         />
       </BrowserRouter>
       <Analytics/>

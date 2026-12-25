@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { sfx } from "../utils/soundFx.js";
 
 const STAGES = [
   {
@@ -78,7 +79,10 @@ export default function ProjectStepper({ status }) {
                 key={stage.id}
                 type="button"
                 className={`stepper-node ${state} ${isSelected ? "is-selected" : ""}`}
-                onClick={() => setSelectedIndex(idx)}
+                onClick={() => {
+                  sfx.step();
+                  setSelectedIndex(idx);
+                }}
                 aria-pressed={isSelected}
               >
                 <span className="stepper-circle">{idx + 1}</span>
