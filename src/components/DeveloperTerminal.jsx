@@ -4,21 +4,28 @@ import { AnimatePresence, motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { X, Terminal, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "../data/siteConfig.js";
+import { projects } from "../data/projects.js";
+import { learningProjects } from "../data/learningProjects.js";
 
 const commandList = [
   "help",
+  "whoami",
   "about",
   "projects",
   "practice",
+  "open",
   "skills",
   "roadmap",
+  "status",
+  "play",
+  "matrix",
   "contact",
   "resume",
   "home",
   "clear",
 ];
 
-export function DeveloperTerminal({ open, onOpen, onClose }) {
+export function DeveloperTerminal({ open, onOpen, onClose, onOpenGame }) {
   const [input, setInput] = useState("");
   const [lines, setLines] = useState([
     {
@@ -122,6 +129,9 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
     if (!raw) return;
 
     const command = raw.toLowerCase();
+    const parts = command.split(/\s+/);
+    const baseCommand = parts[0];
+    const arg = parts.slice(1).join(" ");
 
     setLines((previous) => [
       ...previous,
@@ -141,19 +151,89 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
     setHistoryIndex(-1);
     setInput("");
 
-    switch (command) {
+    switch (baseCommand) {
       case "help":
         addResponse(
           "AVAILABLE COMMANDS\n\n" +
-            "about     — Learn about Aditya\n" +
-            "projects  — Jump to independent projects\n" +
-            "practice  — Jump to guided course prototypes\n" +
-            "skills    — Current skills & CS foundations\n" +
-            "roadmap   — Upcoming Sem IV–VIII modules\n" +
-            "contact   — Get in touch\n" +
-            "resume    — Download resume PDF\n" +
-            "home      — Return to homepage\n" +
-            "clear     — Clear terminal"
+            "whoami      — Quick profile summary\n" +
+            "about       — Education & background\n" +
+            "projects    — Jump to independent projects\n" +
+            "practice    — Jump to guided course prototypes\n" +
+            "open <slug> — Open a project (e.g. open unity-rpg)\n" +
+            "skills      — Current skills & CS foundations\n" +
+            "roadmap     — Upcoming Sem IV–VIII modules\n" +
+            "status      — Current build & degree status\n" +
+            "play        — Launch hidden reflex mini-game\n" +
+            "matrix      — Toggle cyan code rain easter egg\n" +
+            "contact     — Get in touch\n" +
+            "resume      — Download resume PDF\n" +
+            "home        — Return to homepage\n" +
+            "clear       — Clear terminal"
+        );
+        break;
+
+      case "whoami":
+        addResponse(
+          "aditya — Game Developer & Creative Technologist\n" +
+            "ICAT Hyderabad · Year 2, Sem III · Graduating 2029\n" +
+            "Stack: Unity (C#), Unreal Engine (C++/BP), C++, Java"
+        );
+        break;
+
+      case "status":
+        addResponse(
+          "CURRENT STATUS: ONLINE\n" +
+            "• Open to game dev / gameplay programming internships\n" +
+            "• 3 independent prototypes active (Unity, Unreal, C++)\n" +
+            "• 4 guided Unreal Engine coursework builds documented\n" +
+            "• Live Dijkstra visualizer active on homepage & Math Maze"
+        );
+        break;
+
+      case "open": {
+        const allProjects = [
+          ...projects.map((p) => ({ ...p, base: "/projects" })),
+          ...learningProjects.map((p) => ({ ...p, base: "/learning" })),
+        ];
+        if (!arg) {
+          addResponse(
+            "USAGE: open <slug>\n\n" +
+              allProjects.map((p) => `  ${p.slug}  (${p.title})`).join("\n")
+          );
+          break;
+        }
+        const match = allProjects.find((p) => p.slug === arg);
+        if (!match) {
+          addResponse(
+            `Unknown project slug '${arg}'. Type 'open' to list valid slugs.`,
+            "error"
+          );
+          break;
+        }
+        addResponse(`Opening ${match.title}...`);
+        onClose();
+        navigate(`${match.base}/${match.slug}`);
+        break;
+      }
+
+      case "play":
+        if (onOpenGame) {
+          addResponse("Launching Core Reflex mini-game...");
+          onClose();
+          onOpenGame();
+        } else {
+          addResponse("Mini-game unavailable right now.", "error");
+        }
+        break;
+
+      case "matrix":
+        addResponse(
+          "01000001 01000100 01001001 01010100 01011001 01000001\n" +
+            "  ▸ Unity.Locomotion.LockOn()     [ACTIVE]\n" +
+            "  ▸ Unreal.EnhancedInput.Dodge()  [ACTIVE]\n" +
+            "  ▸ Cpp.Dijkstra.ShortestPath()   [OK]\n" +
+            "  ▸ Sem3.Java.OOP()               [LOADING...]\n" +
+            "10110010 00101110 11010101 01101111 00111001"
         );
         break;
 
@@ -415,7 +495,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }) {
               <div className="terminal-suggestions">
                 <span>TRY</span>
 
-                {commandList.slice(0, 6).map((command) => (
+                {["help", "play", "roadmap", "status", "open unity-rpg", "matrix"].map((command) => (
                   <button
                     type="button"
                     key={command}

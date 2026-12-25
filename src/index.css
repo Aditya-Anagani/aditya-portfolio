@@ -4820,3 +4820,744 @@ div[id="roadmap"] {
     align-items: flex-start;
   }
 }
+
+/* =========================================
+   INTERACTIVE JUICE LAYER (preview/interactive)
+========================================= */
+
+/* 1. 3D Tilt Cards + Cursor Specular Sheen */
+.tilt-card {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.22s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card[data-tilting="true"] {
+  transition: transform 0.08s linear, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    360px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(34, 211, 238, 0.16),
+    rgba(255, 122, 89, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.tilt-card[data-tilting="true"] .tilt-sheen {
+  opacity: 1;
+}
+
+/* 2. Hero Ambient Particles + Interactive Viewport */
+.hero-particles {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0 !important;
+}
+
+.hero-object {
+  border: none;
+  cursor: pointer;
+  position: relative;
+  font-family: inherit;
+}
+
+.hero-object:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 6px;
+}
+
+.hero-core-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: 34px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.hero-floating-card {
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-floating-card:hover,
+.hero-floating-card.is-selected {
+  border-color: var(--coral) !important;
+  box-shadow: 0 0 18px rgba(255, 122, 89, 0.35);
+}
+
+.hero-telemetry {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  color: #96d9ea;
+}
+
+/* 3. Sliding Spring Filter Pills (layoutId) */
+.filter-chip,
+.skill-filter {
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-chip.active,
+.skill-filter.active {
+  background: transparent;
+  border-color: var(--accent);
+}
+
+.filter-active-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.filter-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4. Button Sheen Juice & Arrow Micro-Motion */
+.primary-button,
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-button::after,
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+.primary-button:hover::after,
+.nav-cta:hover::after {
+  left: 145%;
+}
+
+.primary-button svg:last-child,
+.nav-cta svg:last-child,
+.card-discover svg,
+.spotlight-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.primary-button:hover svg:last-child,
+.nav-cta:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+
+.project-card:hover .card-discover svg,
+.spotlight-card:hover .spotlight-cta svg {
+  transform: translateX(4px);
+}
+
+/* 5. Skills Card Trigger + Project Links */
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.skill-card-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  padding: 24px 22px 22px;
+  cursor: pointer;
+}
+
+.skill-card .skill-detail {
+  padding: 0 22px 22px;
+}
+
+.skill-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.skill-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #06202c;
+  background: var(--accent);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.skill-project-link:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* 6. Interactive Degree Roadmap Progress Bar */
+.roadmap-progress-wrap {
+  margin-bottom: 26px;
+}
+
+.roadmap-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #98b8d6;
+  margin-bottom: 8px;
+}
+
+.roadmap-progress-labels .is-now {
+  color: #ff9c82;
+  font-weight: 700;
+}
+
+.roadmap-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #143254;
+  border: 1px solid #255887;
+  overflow: hidden;
+}
+
+.roadmap-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #0ea5e9, #ff7a59);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+.roadmap-card {
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.roadmap-card.is-selected {
+  border-color: var(--coral);
+  box-shadow: 0 14px 36px rgba(4, 15, 30, 0.42), 0 0 20px rgba(255, 122, 89, 0.18);
+}
+
+/* 7. Copy Email Button & Toast */
+.contact-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.copy-email-btn.is-copied {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: rgba(56, 234, 147, 0.12);
+}
+
+.copy-toast-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #0b213d;
+  border: 1px solid var(--mint);
+  color: #e6fff2;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(4, 15, 30, 0.45);
+}
+
+/* 8. Live Dijkstra Pathfinding Visualizer */
+.lab-section {
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+  padding: 80px 0;
+}
+
+.dijkstra-lab {
+  background: #0f2947;
+  border: 1px solid #255887;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 16px 40px rgba(4, 15, 30, 0.34);
+}
+
+.dijkstra-lab.is-embedded {
+  margin-top: 40px;
+}
+
+.dijkstra-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.dijkstra-header h3 {
+  font-family: var(--heading-font);
+  font-size: clamp(22px, 2.8vw, 30px);
+  letter-spacing: -0.8px;
+  color: #f3fafe;
+}
+
+.dijkstra-header h3 span {
+  color: var(--accent);
+}
+
+.dijkstra-sub {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #9ab9d7;
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+.dijkstra-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dijkstra-run-btn,
+.dijkstra-tool-btn {
+  padding: 10px 14px;
+  font-size: 11.5px;
+}
+
+.dijkstra-grid-wrap {
+  overflow-x: auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: #08182e;
+  border: 1px solid #1e4b78;
+}
+
+.dijkstra-grid {
+  display: grid;
+  gap: 4px;
+  min-width: 480px;
+  user-select: none;
+  touch-action: none;
+}
+
+.pf-cell {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  border: 1px solid #173a61;
+  background: #0d233d;
+  color: #06202c;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: crosshair;
+  padding: 0;
+  transition: background 0.14s ease, transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pf-cell:hover {
+  border-color: var(--accent);
+}
+
+.pf-cell.is-start {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #052617;
+  cursor: default;
+}
+
+.pf-cell.is-end {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #210a04;
+  cursor: default;
+}
+
+.pf-cell.is-wall {
+  background: #2b547e;
+  border-color: #4f84b8;
+  transform: scale(0.94);
+}
+
+.pf-cell.is-visited {
+  background: rgba(34, 211, 238, 0.36);
+  border-color: rgba(34, 211, 238, 0.6);
+  animation: pf-pop 0.25s ease-out;
+}
+
+.pf-cell.is-path {
+  background: #ff7a59;
+  border-color: #ffb09c;
+  box-shadow: 0 0 10px rgba(255, 122, 89, 0.55);
+  animation: pf-pop 0.24s ease-out;
+}
+
+@keyframes pf-pop {
+  0% { transform: scale(0.55); }
+  100% { transform: scale(1); }
+}
+
+.dijkstra-footer {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  color: #9ab9d7;
+}
+
+.dijkstra-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dijkstra-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dijkstra-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.leg-start { background: var(--mint); }
+.leg-end { background: var(--coral); }
+.leg-wall { background: #4f84b8; }
+.leg-visited { background: rgba(34, 211, 238, 0.6); }
+.leg-path { background: var(--coral); box-shadow: 0 0 6px var(--coral); }
+
+.dijkstra-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dijkstra-status strong {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 9. Project Build Pipeline Stepper */
+.stepper-section {
+  margin: 0 0 56px;
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: #102b4b;
+  border: 1px solid #255887;
+}
+
+.stepper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.stepper-header .eyebrow {
+  margin-bottom: 0;
+}
+
+.stepper-current {
+  font-size: 12px;
+  color: #98b8d6;
+}
+
+.stepper-current strong {
+  color: var(--accent);
+}
+
+.stepper-track-wrap {
+  position: relative;
+}
+
+.stepper-track {
+  position: absolute;
+  top: 17px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  border-radius: 999px;
+  background: #1f466e;
+  overflow: hidden;
+}
+
+.stepper-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22d3ee, #ff7a59);
+}
+
+.stepper-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.stepper-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: none;
+  color: #8eb0cf;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.stepper-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: #0d233d;
+  border: 2px solid #2b6091;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.stepper-node.is-done .stepper-circle {
+  background: #104e6e;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stepper-node.is-current .stepper-circle {
+  background: var(--coral);
+  border-color: #ffd0bf;
+  color: #1f0904;
+  box-shadow: 0 0 18px rgba(255, 122, 89, 0.55);
+}
+
+.stepper-node.is-selected .stepper-circle {
+  transform: scale(1.12);
+}
+
+.stepper-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.stepper-node.is-current .stepper-label,
+.stepper-node.is-selected .stepper-label {
+  color: #f3fafe;
+}
+
+.stepper-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #1e4b78;
+  font-size: 12.5px;
+  color: #b7d3ec;
+}
+
+.stepper-note strong {
+  color: var(--accent);
+}
+
+.detail-demo-wrap {
+  margin-bottom: 56px;
+}
+
+/* 10. Hidden Arcade Mini-Game Modal */
+.arcade-modal {
+  width: min(560px, 94vw);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b213d;
+  border: 2px solid #2a638e;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+}
+
+.arcade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #0b5c73;
+  border-bottom: 1px solid #1e6f87;
+}
+
+.arcade-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3fafe;
+}
+
+.arcade-hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px 18px;
+  background: #08182e;
+  border-bottom: 1px solid #1e4b78;
+}
+
+.arcade-hud div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.arcade-hud span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #8fb1d0;
+}
+
+.arcade-hud strong {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.arcade-arena {
+  position: relative;
+  height: 320px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.12), transparent 65%),
+    radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    #0a1c35;
+  background-size: auto, 22px 22px, auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: crosshair;
+}
+
+.arcade-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #06202c;
+  background: linear-gradient(135deg, #22d3ee, #0284c7);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.6);
+}
+
+.arcade-target.is-bonus {
+  width: 44px;
+  height: 44px;
+  font-size: 13px;
+  background: linear-gradient(135deg, #ff7a59, #f59e0b);
+  color: #210b03;
+  box-shadow: 0 0 24px rgba(255, 122, 89, 0.7);
+}
+
+.arcade-overlay-copy {
+  text-align: center;
+  padding: 24px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #cfe4f7;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.arcade-final-score {
+  font-family: var(--heading-font);
+  font-size: 22px;
+  color: #f3fafe;
+}
+
+.arcade-final-score strong {
+  color: var(--coral);
+}
+
+@media (max-width: 600px) {
+  .dijkstra-lab {
+    padding: 18px;
+  }
+  .stepper-section {
+    padding: 20px 16px;
+  }
+  .stepper-label {
+    font-size: 9.5px;
+  }
+  .stepper-circle {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+  .stepper-track {
+    top: 14px;
+  }
+}

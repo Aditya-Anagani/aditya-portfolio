@@ -1,17 +1,32 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
     Mail,
     Code2,
     BriefcaseBusiness,
     ArrowUpRight,
     Send,
-    FileDown
+    FileDown,
+    Copy,
+    Check
 } from "lucide-react";
 import { siteConfig, isConfigured } from "../data/siteConfig.js";
 
 export default function ContactSection() {
+    const [copied, setCopied] = useState(false);
     const emailReady = isConfigured(siteConfig.email);
     const resumeReady = siteConfig.resumeAvailable === true;
+
+    const handleCopyEmail = async () => {
+        if (!emailReady) return;
+        try {
+            await navigator.clipboard.writeText(siteConfig.email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Clipboard API may be unavailable in restricted contexts
+        }
+    };
     const socialLinks = [
         {
             label: "GitHub",
@@ -53,17 +68,42 @@ export default function ContactSection() {
                     <span className="contact-card-label">START A CONVERSATION</span>
                     <h3>Let's build something together.</h3>
                     {emailReady ? (
-                        <a
-                            className="primary-button"
-                            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Portfolio opportunity")}`}
-                        >
-                            <Mail size={17} /> Send me an email <ArrowUpRight size={17} />
-                        </a>
+                        <div className="contact-action-buttons">
+                            <a
+                                className="primary-button"
+                                href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Portfolio opportunity")}`}
+                            >
+                                <Mail size={17} /> Send me an email <ArrowUpRight size={17} />
+                            </a>
+                            <button
+                                type="button"
+                                className={`secondary-button copy-email-btn ${copied ? "is-copied" : ""}`}
+                                onClick={handleCopyEmail}
+                                aria-live="polite"
+                            >
+                                {copied ? <Check size={16} /> : <Copy size={16} />}
+                                {copied ? "Email copied!" : "Copy email"}
+                            </button>
+                        </div>
                     ) : (
                         <p className="contact-setup-message">
                             Add your email address in src/data/siteConfig.js to activate this button.
                         </p>
                     )}
+                    <AnimatePresence>
+                        {copied && (
+                            <motion.div
+                                className="copy-toast-pill"
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: 8 }}
+                                role="status"
+                            >
+                                <Check size={14} aria-hidden="true" />
+                                Copied {siteConfig.email}
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                     {resumeReady && (
                         <a
                             className="secondary-button contact-resume-button"

@@ -29,6 +29,10 @@ import AboutSection from "./components/AboutSection.jsx";
 import FaqSection from "./components/FaqSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import SectionRail from "./components/SectionRail.jsx";
+import TiltCard from "./components/TiltCard.jsx";
+import DijkstraDemo from "./components/DijkstraDemo.jsx";
+import ArcadeMiniGame from "./components/ArcadeMiniGame.jsx";
+import ProjectStepper from "./components/ProjectStepper.jsx";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
 import { ProjectDownloads } from "./components/ProjectDownloads.jsx";
 import PageMeta from "./components/PageMeta.jsx";
@@ -266,12 +270,12 @@ function AtAGlanceStrip() {
 
 function FeaturedProjectSpotlight({ project }) {
   return (
-    <motion.article
+    <TiltCard
       className="spotlight-card"
+      maxTilt={3.5}
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      whileHover={{ y: -4 }}
       transition={{ duration: 0.25 }}
     >
       <Link
@@ -312,7 +316,7 @@ function FeaturedProjectSpotlight({ project }) {
           </div>
         </div>
       </Link>
-    </motion.article>
+    </TiltCard>
   );
 }
 
@@ -322,13 +326,13 @@ function ProjectCard({
   ctaLabel = "EXPLORE PROJECT",
 }) {
   return (
-    <motion.article
+    <TiltCard
       className="project-card"
+      maxTilt={5.5}
       layout
       initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      whileHover={{ y: -6 }}
       transition={{ duration: 0.25 }}
     >
       <Link
@@ -362,7 +366,7 @@ function ProjectCard({
           </div>
         </div>
       </Link>
-    </motion.article>
+    </TiltCard>
   );
 }
 
@@ -403,17 +407,28 @@ function Projects() {
       </div>
 
       <div className="project-filters" role="group" aria-label="Filter projects">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={activeFilter === filter ? "filter-chip active" : "filter-chip"}
-            onClick={() => setActiveFilter(filter)}
-            aria-pressed={activeFilter === filter}
-          >
-            {filter}
-          </button>
-        ))}
+        {filters.map((filter) => {
+          const isActive = activeFilter === filter;
+          return (
+            <button
+              key={filter}
+              type="button"
+              className={isActive ? "filter-chip active" : "filter-chip"}
+              onClick={() => setActiveFilter(filter)}
+              aria-pressed={isActive}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="work-filter-pill"
+                  className="filter-active-bg"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="filter-label">{filter}</span>
+            </button>
+          );
+        })}
       </div>
 
       {featuredProject && <FeaturedProjectSpotlight project={featuredProject} />}
@@ -498,6 +513,9 @@ function HomePage({ onOpenTerminal }) {
         <HeroExperience />
         <Projects />
         <AtAGlanceStrip />
+        <section className="lab-section" id="lab" aria-label="Interactive algorithm lab">
+          <DijkstraDemo />
+        </section>
         <LearningSection />
         <SkillsShowcase />
         <AboutSection />
@@ -652,6 +670,14 @@ function ProjectDetails({
           </div>
         </section>
 
+        <ProjectStepper status={project.status} />
+
+        {project.slug === "math-maze" && (
+          <div className="detail-demo-wrap">
+            <DijkstraDemo embedded />
+          </div>
+        )}
+
         <ProjectGallery project={project} />
         <ProjectDownloads project={project} />
 
@@ -774,6 +800,7 @@ function AppRoutes({ onOpenTerminal }) {
 
 export default function App() {
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [arcadeOpen, setArcadeOpen] = useState(false);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -783,6 +810,11 @@ export default function App() {
           open={terminalOpen}
           onOpen={() => setTerminalOpen(true)}
           onClose={() => setTerminalOpen(false)}
+          onOpenGame={() => setArcadeOpen(true)}
+        />
+        <ArcadeMiniGame
+          open={arcadeOpen}
+          onClose={() => setArcadeOpen(false)}
         />
       </BrowserRouter>
       <Analytics/>

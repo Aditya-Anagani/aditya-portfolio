@@ -1,15 +1,39 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Compass } from "lucide-react";
+import { ArrowUpRight, Compass } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   skills,
   skillCategories,
   learningRoadmap,
 } from "../data/skills.js";
 
+const SKILL_LINKS = {
+  unity: [{ label: "Third-Person RPG", to: "/projects/unity-rpg" }],
+  unreal: [
+    { label: "Unreal Action RPG", to: "/projects/unreal-action-rpg" },
+    { label: "ShooterSam (Course)", to: "/learning/shooter-sam" },
+  ],
+  cpp: [
+    { label: "Math Maze Escape", to: "/projects/math-maze" },
+    { label: "Unreal Action RPG", to: "/projects/unreal-action-rpg" },
+  ],
+  csharp: [{ label: "Third-Person RPG", to: "/projects/unity-rpg" }],
+  algorithms: [{ label: "Math Maze Escape", to: "/projects/math-maze" }],
+  movement: [
+    { label: "Third-Person RPG", to: "/projects/unity-rpg" },
+    { label: "Unreal Action RPG", to: "/projects/unreal-action-rpg" },
+  ],
+  animation: [
+    { label: "Third-Person RPG", to: "/projects/unity-rpg" },
+    { label: "Unreal Action RPG", to: "/projects/unreal-action-rpg" },
+  ],
+};
+
 export default function SkillsShowcase() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [expandedSkill, setExpandedSkill] = useState(null);
+  const [activePhase, setActivePhase] = useState(0);
 
   const filteredSkills =
     activeCategory === "All"
@@ -44,73 +68,84 @@ export default function SkillsShowcase() {
         role="group"
         aria-label="Filter skills"
       >
-        {skillCategories.map((category) => (
-          <button
-            key={category}
-            type="button"
-            className={
-              activeCategory === category
-                ? "skill-filter active"
-                : "skill-filter"
-            }
-            onClick={() => handleCategoryChange(category)}
-            aria-pressed={activeCategory === category}
-          >
-            {category}
-          </button>
-        ))}
+        {skillCategories.map((category) => {
+          const isActive = activeCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              className={isActive ? "skill-filter active" : "skill-filter"}
+              onClick={() => handleCategoryChange(category)}
+              aria-pressed={isActive}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="skill-filter-pill"
+                  className="filter-active-bg"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="filter-label">{category}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="skills-grid">
         <AnimatePresence mode="popLayout">
           {filteredSkills.map((skill) => {
             const isExpanded = expandedSkill === skill.id;
+            const links = SKILL_LINKS[skill.id] || [];
 
             return (
-              <motion.button
+              <motion.div
                 key={skill.id}
-                type="button"
                 layout
                 className={`skill-card ${isExpanded ? "expanded" : ""}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 whileHover={{ y: -5 }}
-                whileTap={{ scale: 0.985 }}
                 transition={{ duration: 0.25 }}
-                onClick={() =>
-                  setExpandedSkill(isExpanded ? null : skill.id)
-                }
-                aria-expanded={isExpanded}
-                aria-controls={`skill-detail-${skill.id}`}
               >
-                <div className="skill-card-top">
-                  <span className="skill-number">/{skill.number}</span>
+                <button
+                  type="button"
+                  className="skill-card-trigger"
+                  onClick={() =>
+                    setExpandedSkill(isExpanded ? null : skill.id)
+                  }
+                  aria-expanded={isExpanded}
+                  aria-controls={`skill-detail-${skill.id}`}
+                >
+                  <div className="skill-card-top">
+                    <span className="skill-number">/{skill.number}</span>
 
-                  <span
-                    className={`skill-status-pill ${
-                      skill.status === "Project" ? "is-project" : "is-coursework"
-                    }`}
-                  >
-                    {skill.status.toUpperCase()}
-                  </span>
-                </div>
+                    <span
+                      className={`skill-status-pill ${
+                        skill.status === "Project" ? "is-project" : "is-coursework"
+                      }`}
+                    >
+                      {skill.status.toUpperCase()}
+                    </span>
+                  </div>
 
-                <div className="skill-name-row">
-                  <h3>{skill.name}</h3>
+                  <div className="skill-name-row">
+                    <h3>{skill.name}</h3>
 
-                  <span className="skill-expand" aria-hidden="true">
-                    {isExpanded ? "−" : "+"}
-                  </span>
-                </div>
+                    <span className="skill-expand" aria-hidden="true">
+                      {isExpanded ? "−" : "+"}
+                    </span>
+                  </div>
 
-                <p className="skill-summary">{skill.summary}</p>
+                  <p className="skill-summary">{skill.summary}</p>
 
-                <div className="skill-card-bottom">
-                  <span>{skill.category}</span>
+                  <div className="skill-card-bottom">
+                    <span>{skill.category}</span>
 
-                  <span>{isExpanded ? "CLOSE DETAILS" : "EXPLORE"}</span>
-                </div>
+                    <span>{isExpanded ? "CLOSE DETAILS" : "EXPLORE"}</span>
+                  </div>
+                </button>
 
                 <AnimatePresence initial={false}>
                   {isExpanded && (
@@ -134,17 +169,32 @@ export default function SkillsShowcase() {
                             <span key={tag}>{tag}</span>
                           ))}
                         </div>
+
+                        {links.length > 0 && (
+                          <div className="skill-project-links">
+                            {links.map((link) => (
+                              <Link
+                                key={link.to}
+                                to={link.to}
+                                className="skill-project-link"
+                              >
+                                Open {link.label}
+                                <ArrowUpRight size={13} aria-hidden="true" />
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.button>
+              </motion.div>
             );
           })}
         </AnimatePresence>
       </div>
 
-      {/* UPCOMING CURRICULUM — LEARNING ROADMAP */}
+      {/* UPCOMING CURRICULUM — INTERACTIVE LEARNING ROADMAP */}
 
       <div className="roadmap-block" id="roadmap" aria-labelledby="roadmap-title">
         <div className="roadmap-heading">
@@ -157,39 +207,63 @@ export default function SkillsShowcase() {
           <p className="roadmap-note">
             Future modules from the 4-year B.Sc. Computer Science &amp; Game
             Development curriculum at ICAT Hyderabad (JNAFA University) —
-            listed transparently as what I&rsquo;m learning next.
+            click any stage to inspect it.
           </p>
         </div>
 
+        {/* Interactive degree progress bar */}
+        <div className="roadmap-progress-wrap" aria-label="Degree timeline progress">
+          <div className="roadmap-progress-labels">
+            <span className="is-now">● You are here: Year 2 · Sem III (37.5%)</span>
+            <span>Graduation: 2029</span>
+          </div>
+          <div className="roadmap-progress-track">
+            <motion.div
+              className="roadmap-progress-fill"
+              initial={{ width: 0 }}
+              whileInView={{ width: `${37.5 + activePhase * 20.8}%` }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ type: "spring", stiffness: 120, damping: 20 }}
+            />
+          </div>
+        </div>
+
         <div className="roadmap-grid">
-          {learningRoadmap.map((phase, index) => (
-            <motion.article
-              key={phase.period}
-              className="roadmap-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-            >
-              <div className="roadmap-card-top">
-                <span className="roadmap-stage">{phase.stage}</span>
-                <span className="roadmap-period">{phase.period}</span>
-              </div>
+          {learningRoadmap.map((phase, index) => {
+            const isSelected = activePhase === index;
+            return (
+              <motion.button
+                key={phase.period}
+                type="button"
+                className={`roadmap-card ${isSelected ? "is-selected" : ""}`}
+                onClick={() => setActivePhase(index)}
+                aria-pressed={isSelected}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.35, delay: index * 0.08 }}
+              >
+                <div className="roadmap-card-top">
+                  <span className="roadmap-stage">{phase.stage}</span>
+                  <span className="roadmap-period">{phase.period}</span>
+                </div>
 
-              <h4>{phase.title}</h4>
+                <h4>{phase.title}</h4>
 
-              <ul className="roadmap-list">
-                {phase.modules.map((mod) => (
-                  <li key={mod}>{mod}</li>
-                ))}
-              </ul>
+                <ul className="roadmap-list">
+                  {phase.modules.map((mod) => (
+                    <li key={mod}>{mod}</li>
+                  ))}
+                </ul>
 
-              <p className="roadmap-electives">
-                <Compass size={14} aria-hidden="true" />
-                <span>{phase.electives}</span>
-              </p>
-            </motion.article>
-          ))}
+                <p className="roadmap-electives">
+                  <Compass size={14} aria-hidden="true" />
+                  <span>{phase.electives}</span>
+                </p>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 

@@ -22,6 +22,7 @@ import {
   Layers3,
   Download
 } from "lucide-react";
+import HeroParticles from "./HeroParticles.jsx";
 
 const STACK_ITEMS = [
   "Unity",
@@ -65,6 +66,8 @@ const focusOptions = {
 
 export default function HeroExperience() {
   const [activeFocus, setActiveFocus] = useState("gameplay");
+  const [telemetry, setTelemetry] = useState({ rx: 0, ry: 0 });
+  const [pulseCount, setPulseCount] = useState(0);
 
   const prefersReducedMotion = useReducedMotion();
 
@@ -124,15 +127,21 @@ export default function HeroExperience() {
 
     pointerX.set(x);
     pointerY.set(y);
+    setTelemetry({
+      rx: Number((-y * 16).toFixed(1)),
+      ry: Number((x * 20).toFixed(1)),
+    });
   };
 
   const resetPointer = () => {
     pointerX.set(0);
     pointerY.set(0);
+    setTelemetry({ rx: 0, ry: 0 });
   };
 
   return (
     <section className="hero-experience" id="home">
+      <HeroParticles />
 
       {/* LEFT CONTENT */}
 
@@ -294,10 +303,14 @@ export default function HeroExperience() {
 
             <div className="hero-orbit hero-orbit-three" />
 
-            {/* Main floating object */}
+            {/* Main floating object (click to pulse!) */}
 
-            <motion.div
+            <motion.button
+              type="button"
               className="hero-object"
+              onClick={() => setPulseCount((c) => c + 1)}
+              aria-label="Trigger pulse on AD core emblem"
+              whileTap={prefersReducedMotion ? {} : { scale: 0.93 }}
               animate={
                 prefersReducedMotion
                   ? {}
@@ -312,18 +325,31 @@ export default function HeroExperience() {
                 ease: "easeInOut",
               }}
             >
+              {pulseCount > 0 && !prefersReducedMotion && (
+                <motion.span
+                  key={pulseCount}
+                  className="hero-core-ripple"
+                  initial={{ scale: 0.85, opacity: 0.85 }}
+                  animate={{ scale: 2.05, opacity: 0 }}
+                  transition={{ duration: 0.65, ease: "easeOut" }}
+                  aria-hidden="true"
+                />
+              )}
               <div className="hero-object-inner">
                 <span className="hero-object-name">AD.</span>
                 <span className="hero-object-caption">
-                  BUILT TO CREATE
+                  CLICK TO PULSE
                 </span>
               </div>
-            </motion.div>
+            </motion.button>
 
-            {/* Floating elements */}
+            {/* Interactive floating badges */}
 
-            <motion.div
-              className="hero-floating-card floating-card-one"
+            <motion.button
+              type="button"
+              className={`hero-floating-card floating-card-one ${activeFocus === "engineering" ? "is-selected" : ""}`}
+              onClick={() => setActiveFocus("engineering")}
+              aria-label="Focus on Computer Science"
               animate={
                 prefersReducedMotion
                   ? {}
@@ -337,10 +363,13 @@ export default function HeroExperience() {
             >
               <Code2 size={15} />
               <span>CODE</span>
-            </motion.div>
+            </motion.button>
 
-            <motion.div
-              className="hero-floating-card floating-card-two"
+            <motion.button
+              type="button"
+              className={`hero-floating-card floating-card-two ${activeFocus === "gameplay" ? "is-selected" : ""}`}
+              onClick={() => setActiveFocus("gameplay")}
+              aria-label="Focus on Gameplay Development"
               animate={
                 prefersReducedMotion
                   ? {}
@@ -354,10 +383,13 @@ export default function HeroExperience() {
             >
               <Layers3 size={15} />
               <span>SYSTEMS</span>
-            </motion.div>
+            </motion.button>
 
-            <motion.div
-              className="hero-floating-card floating-card-three"
+            <motion.button
+              type="button"
+              className={`hero-floating-card floating-card-three ${activeFocus === "creative" ? "is-selected" : ""}`}
+              onClick={() => setActiveFocus("creative")}
+              aria-label="Focus on Creative Technology"
               animate={
                 prefersReducedMotion
                   ? {}
@@ -371,7 +403,7 @@ export default function HeroExperience() {
             >
               <Sparkles size={15} />
               <span>CREATE</span>
-            </motion.div>
+            </motion.button>
 
             {/* Bottom information */}
 
@@ -381,8 +413,8 @@ export default function HeroExperience() {
                 <strong>{currentFocus.tag}</strong>
               </div>
 
-              <span className="hero-scene-coordinate">
-                17° / 78°
+              <span className="hero-scene-coordinate hero-telemetry">
+                ROT {telemetry.rx.toFixed(1)}° / {telemetry.ry.toFixed(1)}°
               </span>
             </div>
 
